@@ -264,7 +264,12 @@ button.decide-opt.is-own {
 .inbox-form[hidden] { display: none !important; }
 html.has-inbox-form .desk { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
 
-/* ---- 操作卡裡的一張議題 */
+/* ---- 操作卡裡的一張議題
+   殼用共用的「可捲操作卡」（.list-tag-mask + .list-tag-sheet + .list-tag-body）。
+   短卡殼（只有 .batch-tag-sheet）在 iOS 上整張被共用的觸控鎖擋住，滑不動——2026-12-04
+   使用者在手機上回了兩句就卡住，就是那個。內容要能捲的卡一律用這三件。 */
+#actBody { padding-right: 2px; }
+#actBody > :last-child { margin-bottom: 4px; }
 .sheet-title {
   margin: 0;
   font-size: 17px;
