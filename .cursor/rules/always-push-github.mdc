@@ -1,0 +1,19 @@
+---
+alwaysApply: true
+---
+
+# 倖存者們 設計台 門面：改完一定 push
+
+- Pages 網址：<https://weslie4436.github.io/survivors-desk/>
+- origin：`https://github.com/weslie4436/survivors-desk`（帳號 `weslie4436`，舊帳 `TheOldFatherTW` 已停）
+- 這個庫是**公開空殼**：只有 html／css／js／圖示。技能資料、需求、鑰匙都在家裡保險庫
+  （`F:\tools\re-lab\mods\re4-survivor\web_vault`），**不要**把資料或 `key.txt` 放進來。
+
+規則：
+
+1. 會出現在 Pages 的檔（`index.html`、`hey.html`、`app.css`、`chat.css`、`door.js`、`gate.js`、
+   `mark.js`、`config.js`、`icons/*`）改完就 `commit` + `push origin main`，並提高引用處的 `?v=`。
+2. **只 commit 不 push ＝ 沒改。** 使用者是用 iPhone／iPad 開 Pages 驗收，不是看本機。不要問要不要推。
+3. 隧道網址會變：改 `config.js` 的 `VAULT_ORIGIN` 後同樣要提高 `?v=` 再 push，否則 Safari 吃舊快取。
+4. 殼（返回／確認／找卡／操作卡／齒輪／愛心／工具列／首頁頭／對話泡）是共用件，照 skill
+   `fami-shared-ui`；要改共用件就所有掛上門面的專案同一回合改，不要只改這一台。

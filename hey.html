@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"/>
+<script>
+(function () {
+  function stopZoom(ev) { ev.preventDefault(); }
+  document.addEventListener("gesturestart", stopZoom, { passive: false });
+  document.addEventListener("gesturechange", stopZoom, { passive: false });
+})();
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="倖存者們"/>
+<meta name="theme-color" content="#fafafa"/>
+<link rel="apple-touch-icon" href="./icons/mark-180.png?v=1"/>
+<link rel="icon" type="image/png" href="./icons/mark-180.png?v=1"/>
+<title>倖存者們</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="./app.css?v=1"/>
+<script src="./config.js?v=1"></script>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="hall is-invite" id="hall">
+  <div class="profile">
+    <div class="sv-mark" id="sv-mark"></div>
+    <h1 class="brand">倖存者們</h1>
+  </div>
+  <div class="invite-panel" id="invite-panel">
+    <p class="invite-hey">設計台。挑一張技能，說你要怎麼改。</p>
+    <p class="invite-safari" id="invite-safari" hidden>請用 Safari 打開</p>
+    <button type="button" class="invite-go" id="invite-go">開始</button>
+    <form id="invite-key-form" hidden>
+      <p class="err" id="invite-key-err"></p>
+      <label for="invite-key">鑰匙</label>
+      <div class="apple-row">
+        <input id="invite-key" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="128" required/>
+        <button type="submit" class="apple-next" aria-label="繼續">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18"/><path d="M15.2 11.5L22.5 18l-7.3 6.5"/></svg>
+        </button>
+      </div>
+    </form>
+    <div class="invite-wait" id="invite-wait" hidden>
+      <div class="thinking-five" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="invite-wait-bar" id="invite-wait-bar"></div>
+    </div>
+  </div>
+</div>
+<script src="./mark.js?v=1"></script>
+<script src="./gate.js?v=1"></script>
+<script>
+(function () {
+  const G = window.FamiGate;
+  const panel = document.getElementById("invite-panel");
+  const go = document.getElementById("invite-go");
+  const form = document.getElementById("invite-key-form");
+  const field = document.getElementById("invite-key");
+  const err = document.getElementById("invite-key-err");
+  const wait = document.getElementById("invite-wait");
+  const safari = document.getElementById("invite-safari");
+  G.blockWebChrome();
+  G.bindKeyboard();
+  if (G.needsSafari && G.needsSafari()) safari.hidden = false;
+  const urlKey = new URLSearchParams(location.search).get("k") || "";
+  if (G.KEY_RE.test(urlKey)) { check(urlKey); }
+  go.addEventListener("click", function () {
+    go.hidden = true;
+    form.hidden = false;
+    field.focus();
+  });
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    const token = (field.value || "").trim();
+    if (!G.KEY_RE.test(token)) { err.textContent = "這把鑰匙的樣子不對"; return; }
+    check(token);
+  });
+  function check(token) {
+    err.textContent = "";
+    form.hidden = true;
+    go.hidden = true;
+    wait.hidden = false;
+    G.api("/api/hello", token, { timeout: 9000 })
+      .then(function (x) {
+        if (!x.res || !x.res.ok || !x.j || !x.j.ok) throw new Error("no");
+        G.savePersonal(token);
+        location.replace("./index.html?k=" + encodeURIComponent(token) + "#k=" + encodeURIComponent(token));
+      })
+      .catch(function () {
+        wait.hidden = true;
+        form.hidden = false;
+        err.textContent = "家裡沒有回應，或這把鑰匙不對";
+      });
+  }
+})();
+</script>
+</body>
+</html>
