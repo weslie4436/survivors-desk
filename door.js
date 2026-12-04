@@ -121,14 +121,13 @@
 
   /* ---------------------------------------------------------------- 標籤選單 */
   function modes() {
-    return [
-      { id: "fav", zh: "最愛" },
-      { id: "class", zh: "專精" },
-      { id: "gear", zh: "裝備" },
-      { id: "tactic", zh: "戰術" },
-      { id: "ammo", zh: "彈藥" },
-      { id: "infect", zh: "感染" },
+    // 分類跟著技能資料走（2026-12-04 戰術卡全部改成裝備，資料裡不再有「戰術」）
+    const cats = (SK && SK.cats && SK.cats.length) ? SK.cats : [
+      { id: "class", zh: "專精" }, { id: "gear", zh: "裝備" }, { id: "ammo", zh: "彈藥" },
     ];
+    return [{ id: "fav", zh: "最愛" }]
+      .concat(cats.map(function (c) { return { id: c.id, zh: c.zh }; }))
+      .concat([{ id: "infect", zh: "感染" }]);
   }
   function paintModes() {
     modeBar.innerHTML = "";
