@@ -12,17 +12,17 @@
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
-<meta name="apple-mobile-web-app-title" content="倖存者們"/>
+<meta name="apple-mobile-web-app-title" content="製作台"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="theme-color" content="#fafafa"/>
 <link rel="apple-touch-icon" href="./icons/mark-180.png?v=1"/>
 <link rel="icon" type="image/png" href="./icons/mark-180.png?v=1"/>
-<title>倖存者們</title>
+<title>製作台｜倖存者們</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="./app.css?v=1"/>
-<link rel="stylesheet" href="./chat.css?v=1"/>
+<link rel="stylesheet" href="./app.css?v=2"/>
+<link rel="stylesheet" href="./board.css?v=2"/>
 <script src="./config.js?v=1796373862"></script>
 <script>
 (function () {
@@ -72,57 +72,55 @@
 </head>
 <body>
 <div class="blobs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-<div class="hall with-feed is-booting" id="hall">
-  <div class="profile">
+<div class="desk is-booting" id="desk">
+  <div class="profile boot-face">
     <div class="sv-mark" id="sv-mark"></div>
     <h1 class="brand">倖存者們</h1>
-    <p class="status" id="status">正在連接設計台…</p>
+    <p class="status" id="status">正在連接製作台…</p>
   </div>
-  <div class="stage-bg" id="stage-bg" hidden></div>
-  <div class="home-head" id="home-head" hidden>
-    <div class="cab-hud" id="cab-hud" hidden>
-      <div class="cab-wrap">
-        <div class="cab-cover">
-          <div class="cab-ring" aria-hidden="true"></div>
-          <div class="cab-face"><img id="face-img" alt="" src="./face-default.jpg?v=1"/><span class="cab-foil" aria-hidden="true"></span></div>
-          <div class="cab-mask" aria-hidden="true"></div>
-        </div>
-        <div id="album-settings" class="album-settings" hidden></div>
-      </div>
-      <p class="reader-name" id="reader-name">設計台</p>
+
+  <header class="desk-head" id="deskHead" hidden>
+    <div class="desk-mark" id="desk-mark"></div>
+    <div class="desk-id">
+      <p class="desk-name">製作台</p>
+      <p class="desk-now" id="deskNow"></p>
     </div>
-    <div class="tag-board" id="tag-board" hidden>
-      <button type="button" class="ins-icon nav-back" id="shelf-back" hidden aria-label="返回">
-        <span class="ins-ring"></span>
-        <span class="ins-face">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5M8.5 12H20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-      </button>
-      <div class="mode-bar" id="mode-bar" hidden></div>
-    </div>
-  </div>
-  <div class="feed" id="feed"></div>
-  <div class="todo-list" id="todoList" hidden></div>
-  <div class="home-chat" id="homeChat" hidden>
-    <div class="play-log" id="playLog"></div>
-    <div class="invite-wait is-chat-wait" id="playWait" hidden aria-live="polite">
-      <p class="play-job" id="playJob"></p>
-      <div class="thinking-five" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="invite-wait-bar" id="playWaitBar"></div>
-    </div>
-    <form class="apple-row play-input" id="playForm">
-      <input id="playInput" maxlength="800" autocomplete="off" enterkeyhint="send" placeholder="這張要怎麼改"/>
-      <button type="submit" class="apple-next" aria-label="繼續">
-        <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18"/><path d="M15.2 11.5L22.5 18l-7.3 6.5"/></svg>
-      </button>
-    </form>
-  </div>
+    <a class="ins-icon desk-skills" href="./skills.html" aria-label="技能庫">
+      <span class="ins-ring"></span>
+      <span class="ins-face">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/></g></svg>
+      </span>
+    </a>
+  </header>
+
+  <div class="mode-bar desk-tabs" id="tabs" hidden></div>
+  <p class="desk-msg" id="deskMsg" hidden></p>
+
+  <section class="desk-tab" id="tab-inbox" hidden>
+    <div class="inbox-list" id="inboxList"></div>
+  </section>
+
+  <section class="desk-tab" id="tab-issues" hidden>
+    <div class="mode-bar desk-filters" id="filters"></div>
+    <div class="issue-list" id="issueList"></div>
+  </section>
+
+  <section class="desk-tab" id="tab-asks" hidden>
+    <div class="ask-list" id="askList"></div>
+  </section>
 </div>
-<aside class="photo-rail" id="photo-rail" hidden aria-label="技能操作"></aside>
+
+<form class="apple-row inbox-form" id="inboxForm" hidden>
+  <input id="inboxInput" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="想到什麼就打進來"/>
+  <button type="submit" class="apple-next" aria-label="送出">
+    <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18"/><path d="M15.2 11.5L22.5 18l-7.3 6.5"/></svg>
+  </button>
+</form>
+
 <div class="batch-tag-mask" id="actMask" hidden>
   <div class="batch-tag-sheet" id="actSheet">
     <div class="batch-tag-head">
-      <p id="actTitle">各級數值</p>
+      <p id="actTitle">議題</p>
       <button type="button" class="batch-tag-close" id="actClose" aria-label="關閉">×</button>
     </div>
     <div id="actBody"></div>
@@ -137,12 +135,9 @@
     </div>
   </div>
 </div>
-<div class="home-install" id="home-install" hidden>
-  <p>請點底部分享，再選加入主畫面</p>
-  <button type="button" class="invite-go" id="home-installed">我已加入</button>
-</div>
-<script src="./mark.js?v=1"></script>
-<script src="./gate.js?v=1"></script>
-<script src="./door.js?v=1"></script>
+
+<script src="./mark.js?v=2"></script>
+<script src="./gate.js?v=2"></script>
+<script src="./board.js?v=2"></script>
 </body>
 </html>

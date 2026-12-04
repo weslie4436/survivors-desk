@@ -1,5 +1,5 @@
 /**
- * 倖存者們 設計台 — 門面產品層。
+ * 倖存者們 技能庫（skills.html）— 門面產品層。製作台是 board.js。
  * 殼一律用共用件（skill fami-shared-ui）：首頁頭、標籤選單、格子、返回、齒輪、操作卡、找卡、
  * 工具列、愛心、對話泡、輸入列、繼續、問句卡、等待豆豆。這裡只接產品資料。
  * 資料來自家裡保險庫 web_vault/serve.py（隧道 origin 在 config.js）。
@@ -113,7 +113,7 @@
     cabHud.hidden = false;
     tagBoard.hidden = false;
     modeBar.hidden = false;
-    document.getElementById("reader-name").textContent = "設計台 · " + (SK.mod_ver || "");
+    document.getElementById("reader-name").textContent = "技能庫 · " + (SK.mod_ver || "");
     buildSettings();
     paintModes();
     paintFeed();
@@ -585,7 +585,7 @@
   }
 
   function refresh() {
-    statusEl.textContent = "正在連接設計台…";
+    statusEl.textContent = "正在連接技能庫…";
     Promise.all([api("/api/skills"), api("/api/requests")])
       .then(function (r) {
         if (r[0].j) SK = r[0].j;

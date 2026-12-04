@@ -1,0 +1,332 @@
+/* 倖存者們 製作台：只放這個分頁自己的版面。
+   顏色、字體、共用件（.mode-btn 標籤、.ins-icon 齒輪與返回、.batch-tag-* 操作卡、
+   .ask-* 確認視窗、.apple-row 輸入列、.tag-apply 確認）全部來自 app.css，不要在這裡重做。 */
+
+.desk {
+  position: relative;
+  z-index: 1;
+  width: min(720px, 100%);
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
+}
+.desk.is-booting {
+  align-items: center;
+  justify-content: center;
+}
+.desk .boot-face { display: none; }
+.desk.is-booting .boot-face { display: block; }
+
+/* ---- 首頁頭 */
+.desk-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+.desk-head[hidden] { display: none !important; }
+.desk-mark {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  line-height: 0;
+}
+.desk-mark svg { width: 100%; height: 100%; display: block; }
+.desk-id { flex: 1 1 auto; min-width: 0; }
+.desk-name {
+  margin: 0;
+  font-family: Unbounded, "Segoe UI", sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--rose);
+}
+.desk-now {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--mute);
+}
+a.ins-icon.desk-skills { flex: 0 0 40px; text-decoration: none; }
+
+/* 技能庫那一頁左上角的返回 */
+a.ins-icon.desk-home {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left, 0px));
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  z-index: 100012;
+  text-decoration: none;
+}
+
+/* ---- 分頁列 */
+.desk-tabs { margin: 0 0 12px; }
+.desk-tabs[hidden] { display: none !important; }
+.desk-tabs .tab-n {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--tile-void);
+  color: var(--mute);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+.desk-tabs .mode-btn.is-on .tab-n {
+  background: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+.desk-filters { margin: 0 0 10px; }
+.desk-filters .mode-btn { min-height: 32px; padding: 6px 12px; white-space: nowrap; }
+.desk-tabs .mode-btn { white-space: nowrap; }
+
+.desk-msg {
+  margin: 0 0 10px;
+  padding: 9px 13px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  font-size: 14px;
+}
+.desk-msg[hidden] { display: none !important; }
+.desk-tab[hidden] { display: none !important; }
+.desk-hint {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--mute);
+}
+.desk-empty {
+  margin: 28px 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+/* ---- 議題列 */
+.issue-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 16px 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mute);
+}
+.issue-group:first-child { margin-top: 0; }
+.issue-group-n {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--tile-void);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+  background: var(--mute);
+}
+.dot-review { background: var(--accent-press); }
+.dot-doing { background: var(--ring-2); }
+.dot-todo { background: var(--ring-5); }
+.dot-inbox { background: var(--rose-soft); }
+.dot-hold { background: #b9b9b9; }
+.dot-done { background: #4caf7d; }
+
+.issue-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  text-align: left;
+}
+.issue-row:active { background: #f6f6f6; }
+.issue-row.is-done { opacity: 0.62; }
+.issue-main { flex: 1 1 auto; min-width: 0; }
+.issue-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.issue-sub {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--mute);
+}
+.issue-marks {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.issue-flag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--chip-grad);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+.issue-talk {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--tile-void);
+  color: var(--mute);
+  font-size: 11px;
+  line-height: 20px;
+  text-align: center;
+}
+
+/* ---- 等我決定 */
+.decide-card {
+  margin: 0 0 12px;
+  padding: 15px 16px 13px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.decide-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--mute);
+}
+.decide-title {
+  margin: 7px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.decide-body {
+  margin: 7px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--mute);
+}
+.decide-q {
+  margin: 12px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.decide-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 11px 0 0;
+}
+button.decide-opt {
+  padding: 10px 15px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+button.decide-opt:active { background: var(--accent-press); }
+button.decide-opt.is-own {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+/* ---- 收件匣的輸入列（釘在底部，鍵盤升起時跟著上來） */
+.inbox-form {
+  position: fixed;
+  left: 50%;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px) + var(--kb, 0px));
+  transform: translateX(-50%);
+  z-index: 100011;
+  width: min(688px, calc(100% - 24px));
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: saturate(160%) blur(12px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1), inset 0 0 0 1.5px var(--line);
+}
+.inbox-form[hidden] { display: none !important; }
+html.has-inbox-form .desk { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+
+/* ---- 操作卡裡的一張議題 */
+.sheet-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.sheet-meta {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: var(--mute);
+}
+.sheet-body {
+  margin: 11px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+.sheet-ask {
+  margin: 13px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fbf4f8;
+}
+.sheet-ask-q { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.5; }
+.sheet-ask-a { margin: 7px 0 0; font-size: 14px; color: var(--mute); }
+.sheet-thread { margin: 14px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.bubble {
+  max-width: 88%;
+  padding: 9px 13px;
+  border-radius: 18px;
+}
+.bubble.is-me {
+  align-self: flex-end;
+  background: var(--accent);
+  color: #fff;
+  border-bottom-right-radius: 6px;
+}
+.bubble.is-claude {
+  align-self: flex-start;
+  background: var(--tile-void);
+  border-bottom-left-radius: 6px;
+}
+.bubble-text { margin: 0; font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
+.bubble-at { margin: 3px 0 0; font-size: 11px; opacity: 0.66; }
+.sheet-say { margin: 14px 0 0; }
+.sheet-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+button.sheet-act {
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  font-size: 13px;
+  font-weight: 600;
+}
+button.sheet-act:active { background: #f3f3f3; }
+
+@media (min-width: 720px) {
+  .desk { padding-left: 24px; padding-right: 24px; }
+  .issue-title { font-size: 16px; }
+}
