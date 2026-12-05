@@ -268,6 +268,10 @@ html.has-inbox-form .desk { padding-bottom: calc(92px + env(safe-area-inset-bott
    殼用共用的「可捲操作卡」（.list-tag-mask + .list-tag-sheet + .list-tag-body）。
    短卡殼（只有 .batch-tag-sheet）在 iOS 上整張被共用的觸控鎖擋住，滑不動——2026-12-04
    使用者在手機上回了兩句就卡住，就是那個。內容要能捲的卡一律用這三件。 */
+/* 卡裡區塊之間的間距只有一個值：說明、問題、對話、輸入框、按鈕列，彼此一律等距（使用者 2026-12-05：
+   最後一則對話和輸入框貼在一起不好看）。共用的 `.list-tag-sheet .apple-row { margin: 0 0 16px }` 比單一 class 的選擇器
+   更具體，會把輸入列上方的間距蓋成 0，所以輸入列的選擇器要至少一樣具體。 */
+.list-tag-sheet { --sheet-gap: 12px; }
 #actBody { padding-right: 2px; }
 #actBody > :last-child { margin-bottom: 4px; }
 .sheet-title {
@@ -282,20 +286,20 @@ html.has-inbox-form .desk { padding-bottom: calc(92px + env(safe-area-inset-bott
   color: var(--mute);
 }
 .sheet-body {
-  margin: 11px 0 0;
+  margin: var(--sheet-gap, 12px) 0 0;
   font-size: 14px;
   line-height: 1.7;
   white-space: pre-wrap;
 }
 .sheet-ask {
-  margin: 13px 0 0;
+  margin: var(--sheet-gap, 12px) 0 0;
   padding: 12px 14px;
   border-radius: 14px;
   background: #fbf4f8;
 }
 .sheet-ask-q { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.5; }
 .sheet-ask-a { margin: 7px 0 0; font-size: 14px; color: var(--mute); }
-.sheet-thread { margin: 14px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.sheet-thread { margin: var(--sheet-gap, 12px) 0 0; display: flex; flex-direction: column; gap: 8px; }
 .bubble {
   max-width: 88%;
   padding: 9px 13px;
@@ -314,12 +318,12 @@ html.has-inbox-form .desk { padding-bottom: calc(92px + env(safe-area-inset-bott
 }
 .bubble-text { margin: 0; font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
 .bubble-at { margin: 3px 0 0; font-size: 11px; opacity: 0.66; }
-.sheet-say { margin: 14px 0 0; }
+.list-tag-sheet .sheet-say { margin: var(--sheet-gap, 12px) 0 0; }   /* 具體度同共用的 .apple-row 規則，才蓋得過 */
 .sheet-acts {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 14px 0 0;
+  margin: var(--sheet-gap, 12px) 0 0;
 }
 button.sheet-act {
   padding: 9px 14px;
@@ -337,7 +341,7 @@ button.sheet-act:active { background: #f3f3f3; }
 }
 
 .sheet-answering {
-  margin: 12px 0 0;
+  margin: var(--sheet-gap, 12px) 0 0;
   padding: 9px 13px;
   border-radius: 12px;
   background: #fbf4f8;
