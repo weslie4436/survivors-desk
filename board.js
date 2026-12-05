@@ -398,6 +398,7 @@
     input.placeholder = answering ? "寫下你的回答" : "回一句、補充需求";
     input.autocomplete = "off";
     input.enterKeyHint = "send";
+    input.addEventListener("focus", keepInputVisible);
     form.appendChild(input);
     const go = el("button", "apple-next");
     go.type = "submit";
@@ -445,6 +446,24 @@
     actBody.appendChild(acts);
 
     actMask.hidden = false;
+  }
+
+  // 手機鍵盤要幾百毫秒才升完。共用的 gate.js 只在點下去那一刻檢查一次「輸入框有沒有被擋住」，
+  // 那時鍵盤還沒升起，所以判成沒擋住、不捲，結果輸入框藏在鍵盤後面（2026-12-05 使用者在 iPhone 上抓到）。
+  // 這裡補：操作卡裡的輸入框取得焦點、以及鍵盤升起造成可視區變化時，都把操作卡捲到底，輸入框就停在鍵盤上方。
+  function scrollSheetToEnd() { actBody.scrollTop = actBody.scrollHeight; }
+  function inSheetInput() {
+    const a = document.activeElement;
+    return !!(a && a.tagName === "INPUT" && actBody.contains(a));
+  }
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", function () { if (inSheetInput()) scrollSheetToEnd(); });
+  }
+  function keepInputVisible() {
+    scrollSheetToEnd();
+    [80, 200, 350, 550, 800].forEach(function (ms) {
+      setTimeout(function () { if (inSheetInput()) scrollSheetToEnd(); }, ms);
+    });
   }
 
   function closeAct() {
