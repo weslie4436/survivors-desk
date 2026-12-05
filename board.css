@@ -81,8 +81,29 @@ a.ins-icon.desk-home {
   background: rgba(255, 255, 255, 0.28);
   color: #fff;
 }
-.desk-filters { margin: 0 0 10px; }
-.desk-filters .mode-btn { min-height: 32px; padding: 6px 12px; white-space: nowrap; }
+/* 篩選列（分類／顏色／狀態）：使用者 2026-12-05 說換行堆成兩三排「不好看」，而且在真機上
+   還是被切（共用 .mode-bar 的換行規則和這裡的 nowrap 同樣具體，吃哪一條看載入順序，不保證）。
+   改成單排橫向捲動（手機常見的「分類條」做法）：不換行、超出用捲的，捲軸本身藏起來。
+   選擇器用兩個 class（.desk .desk-filters）＝和共用的 .desk .mode-bar 同樣具體，
+   寫在它後面所以蓋得過去；只靠「後寫的贏」不夠穩，所以兩條都明寫 nowrap。 */
+.desk .mode-bar.desk-filters,
+.desk .desk-filters {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin: 0 0 10px;
+  padding-bottom: 2px;
+}
+.desk-filters::-webkit-scrollbar { display: none; }
+/* 右邊淡出一點，暗示「還能往左滑」；捲到底時最後一顆仍會稍微變淡，是這個做法的已知小代價，
+   比完全看不出能不能捲更好。 */
+.desk-filters {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, black 14px, black calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, black 14px, black calc(100% - 28px), transparent 100%);
+}
+.desk-filters .mode-btn { min-height: 32px; padding: 6px 12px; white-space: nowrap; flex: 0 0 auto; }
 .desk-tabs .mode-btn { white-space: nowrap; }
 
 .desk-msg {
