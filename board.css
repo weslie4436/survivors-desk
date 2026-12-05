@@ -60,6 +60,10 @@ a.ins-icon.desk-home {
 }
 
 /* ---- 分頁列 */
+/* 共用的 .mode-bar 在手機寬度是 flex-wrap: nowrap（相簿的標籤列是單行橫向列）。
+   製作台的分頁與篩選列有 5～8 顆標籤，單行會把最右邊的擠出螢幕外而且點不到（使用者 2026-12-05 在 iPhone 上抓到），
+   所以這裡一律允許換行。選擇器要比共用的 @media 裡的 .mode-bar 更具體。 */
+.desk .mode-bar { flex-wrap: wrap; }
 .desk-tabs { margin: 0 0 12px; }
 .desk-tabs[hidden] { display: none !important; }
 .desk-tabs .tab-n {
