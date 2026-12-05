@@ -88,6 +88,18 @@
     return !!(r && r.ask && typeof r.ask === "object" && !r.ask.answer &&
       r.status !== "done" && r.status !== "hold");
   }
+  // 球在使用者這邊嗎：問題還沒回答，而且最後一則「不是確認」的話不是他自己說的。
+  // 他回過話（例如「我還沒聽」「我先玩一場」）→ 暫時沒法推進，先離開「等我決定」；我提出新建議或新問題（不是 ack）才回來。
+  function lastSubstantive(r) {
+    const th = r.thread || [];
+    for (let i = th.length - 1; i >= 0; i--) { if (!th[i].ack) return th[i]; }
+    return null;
+  }
+  function ballWithUser(r) {
+    if (!pendingAsk(r)) return false;
+    const m = lastSubstantive(r);
+    return !(m && m.who === "user");
+  }
   function byId(id) {
     return ISSUES.filter(function (r) { return r.id === id; })[0] || null;
   }
@@ -130,14 +142,14 @@
     if (blobs) blobs.hidden = true;
     head.hidden = false;
     tabsBar.hidden = false;
-    const asks = ISSUES.filter(pendingAsk).length;
+    const asks = ISSUES.filter(ballWithUser).length;
     tab = asks ? "asks" : "issues";
     paint();
   }
 
   /* ---------------------------------------------------------------- 分頁 */
   function paintTabs() {
-    const asks = ISSUES.filter(pendingAsk).length;
+    const asks = ISSUES.filter(ballWithUser).length;
     const inbox = ISSUES.filter(function (r) { return r.status === "inbox"; }).length;
     const open = ISSUES.filter(function (r) {
       return r.status === "todo" || r.status === "doing" || r.status === "review";
@@ -270,7 +282,8 @@
     body.appendChild(sub);
     row.appendChild(body);
     const marks = el("div", "issue-marks");
-    if (pendingAsk(r)) marks.appendChild(el("span", "issue-flag", "要你回答"));
+    if (ballWithUser(r)) marks.appendChild(el("span", "issue-flag", "要你回答"));
+    else if (pendingAsk(r)) marks.appendChild(el("span", "issue-flag is-parked", "你回過話"));
     const talk = (r.thread || []).length;
     if (talk) marks.appendChild(el("span", "issue-talk", String(talk)));
     row.appendChild(marks);
@@ -280,7 +293,7 @@
 
   /* ---------------------------------------------------------------- 等我決定 */
   function paintAsks() {
-    const rows = ISSUES.filter(pendingAsk).sort(function (a, b) {
+    const rows = ISSUES.filter(ballWithUser).sort(function (a, b) {
       return (b.prio || 0) - (a.prio || 0) || (a.id || "").localeCompare(b.id || "");
     });
     askList.innerHTML = "";

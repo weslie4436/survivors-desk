@@ -345,3 +345,8 @@ button.sheet-act:active { background: #f3f3f3; }
   line-height: 1.6;
   color: var(--accent-press);
 }
+
+.issue-flag.is-parked {
+  background: var(--tile-void);
+  color: var(--mute);
+}
