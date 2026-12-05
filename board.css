@@ -335,3 +335,13 @@ button.sheet-act:active { background: #f3f3f3; }
   .desk { padding-left: 24px; padding-right: 24px; }
   .issue-title { font-size: 16px; }
 }
+
+.sheet-answering {
+  margin: 12px 0 0;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: #fbf4f8;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--accent-press);
+}

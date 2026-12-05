@@ -83,8 +83,10 @@
     if (d < 30) return d + " 天前";
     return new Date(t).toLocaleDateString("zh-TW", { month: "numeric", day: "numeric" });
   }
+  // 還在等使用者回答的問題。已結案（done／hold）的議題不算：它的問題不會再擋在「等我決定」。
   function pendingAsk(r) {
-    return r && r.ask && typeof r.ask === "object" && !r.ask.answer;
+    return !!(r && r.ask && typeof r.ask === "object" && !r.ask.answer &&
+      r.status !== "done" && r.status !== "hold");
   }
   function byId(id) {
     return ISSUES.filter(function (r) { return r.id === id; })[0] || null;
@@ -307,7 +309,7 @@
       });
       const own = el("button", "decide-opt is-own", "我自己說");
       own.type = "button";
-      own.addEventListener("click", function () { openIssue(r.id); });
+      own.addEventListener("click", function () { openIssue(r.id, true); });   // 用自己的話回答
       opts.appendChild(own);
       card.appendChild(opts);
       askList.appendChild(card);
@@ -325,9 +327,11 @@
   }
 
   /* ---------------------------------------------------------------- 操作卡 */
-  function openIssue(id) {
+  // answering = true：從「等我決定」按「我自己說」進來，打的字就是這個問題的回答（送出後問題就算回答過）。
+  function openIssue(id, answering) {
     const r = byId(id);
     if (!r) return;
+    answering = !!(answering && pendingAsk(r));
     cur = r;
     actTitle.textContent = r.id + "　" + (STATUS_ZH[r.status] || r.status);
     actBody.innerHTML = "";
@@ -363,6 +367,9 @@
       actBody.appendChild(box);
     }
 
+    if (answering) {
+      actBody.appendChild(el("p", "sheet-answering", "用自己的話回答上面的問題；送出後這個問題就算已回答。"));
+    }
     const thread = el("div", "sheet-thread");
     (r.thread || []).forEach(function (m) {
       const b = el("div", "bubble " + (m.who === "user" ? "is-me" : "is-claude"));
@@ -375,7 +382,7 @@
     const form = el("form", "apple-row sheet-say");
     const input = el("input");
     input.maxLength = 800;
-    input.placeholder = "回一句、補充需求";
+    input.placeholder = answering ? "寫下你的回答" : "回一句、補充需求";
     input.autocomplete = "off";
     input.enterKeyHint = "send";
     form.appendChild(input);
@@ -390,9 +397,10 @@
       if (!text) return;
       input.value = "";
       input.blur();
-      post("/api/issue/say", { id: r.id, text: text })
+      post(answering ? "/api/issue/answer" : "/api/issue/say", answering ? { id: r.id, answer: text } : { id: r.id, text: text })
         .then(function (res) {
           if (!res.res || !res.res.ok) throw new Error("no");
+          if (answering) { closeAct(); flash("記下來了，這個問題算已回答"); return load(false); }
           return load(false).then(function () { openIssue(r.id); });
         })
         .catch(function () { flash("沒送出去，再試一次"); input.value = text; });
