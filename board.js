@@ -16,6 +16,13 @@
   const tabInbox = document.getElementById("tab-inbox");
   const tabIssues = document.getElementById("tab-issues");
   const tabAsks = document.getElementById("tab-asks");
+  const tabSkills = document.getElementById("tab-skills");
+  const skSearch = document.getElementById("skSearch");
+  const skViewBtn = document.getElementById("skView");
+  const skCatsBar = document.getElementById("skCats");
+  const skColorsBar = document.getElementById("skColors");
+  const skCount = document.getElementById("skCount");
+  const skList = document.getElementById("skList");
   const inboxList = document.getElementById("inboxList");
   const inboxForm = document.getElementById("inboxForm");
   const inboxInput = document.getElementById("inboxInput");
@@ -33,6 +40,9 @@
 
   const KEY = window.SV_VIEW_KEY || (G.currentKey && G.currentKey()) || "";
   let ISSUES = [];
+  let SK = null;              // skills.json：第一次打開「技能庫」分頁才抓
+  let SKI = null;             // 技能＋感染項目攤平成同一種列
+  let skCat = "all", skColor = "all", skAll = false, skMode = "list", skQ = "";
   let tab = "asks";           // inbox / issues / asks
   let kindPick = "all";
   let showDone = false;
@@ -142,6 +152,7 @@
     if (blobs) blobs.hidden = true;
     head.hidden = false;
     tabsBar.hidden = false;
+    loadSkills().catch(function () {});   // 背景先抓，議題裡才讀得到技能卡的名字
     const asks = ISSUES.filter(ballWithUser).length;
     tab = asks ? "asks" : "issues";
     paint();
@@ -158,6 +169,7 @@
       { id: "asks", zh: "等我決定", n: asks },
       { id: "issues", zh: "議題", n: open },
       { id: "inbox", zh: "收件匣", n: inbox },
+      { id: "skills", zh: "技能庫", n: 0 },
     ];
     tabsBar.innerHTML = "";
     defs.forEach(function (d) {
@@ -175,10 +187,12 @@
     tabInbox.hidden = tab !== "inbox";
     tabIssues.hidden = tab !== "issues";
     tabAsks.hidden = tab !== "asks";
+    tabSkills.hidden = tab !== "skills";
     inboxForm.hidden = tab !== "inbox";
     document.documentElement.classList.toggle("has-inbox-form", tab === "inbox");
     if (tab === "inbox") paintInbox();
     else if (tab === "issues") paintIssues();
+    else if (tab === "skills") paintSkills();
     else paintAsks();
     const n = ISSUES.filter(function (r) { return r.status === "doing"; }).length;
     nowEl.textContent = n ? "進行中 " + n + " 件" : "沒有進行中的工作";
@@ -359,6 +373,12 @@
     meta.textContent = bits.join(" · ");
     actBody.appendChild(meta);
     if (r.body) actBody.appendChild(el("p", "sheet-body", r.body));
+    if (r.skill) {
+      const lk = el("button", "sheet-act sheet-skill", "看這張技能卡：" + skillNameOf(r.skill));
+      lk.type = "button";
+      lk.addEventListener("click", function () { openSkill(r.skill); });
+      actBody.appendChild(lk);
+    }
 
     if (r.ask && r.ask.q) {
       const box = el("div", "sheet-ask");
@@ -446,6 +466,237 @@
     actBody.appendChild(acts);
 
     actMask.hidden = false;
+  }
+
+  /* ---------------------------------------------------------------- 技能庫 */
+  const COLOR_ZH = { blue: "基礎", red: "倍率", gold: "條件", white: "效果" };
+  const INF_ZH = { rewards: "獎勵", penalties: "懲罰", affixes: "特性" };
+  function iconUrl(name) { return G.origin() + "/icon/" + encodeURIComponent(name) + ".png"; }
+  function loadSkills() {
+    if (SK) return Promise.resolve(SK);
+    return api("/api/skills", { timeout: 12000 }).then(function (r) {
+      if (!r.res || !r.res.ok || !r.j) throw new Error("no");
+      SK = r.j;
+      return SK;
+    });
+  }
+  function skillItems() {
+    if (SKI) return SKI;
+    const out = [];
+    (SK.skills || []).forEach(function (s) {
+      out.push({ id: s.id, type: "skill", s: s, cat: s.cat, color: s.color, name: s.name, desc: s.desc, icon: s.icon,
+        in_pool: s.in_pool !== false, note: s.note || "", no: s.no,
+        sum: s.summary ? (s.summary.lv1 + " → " + s.summary.max) : "" });
+    });
+    const inf = SK.infection || {};
+    ["rewards", "penalties", "affixes"].forEach(function (g) {
+      (inf[g] || []).forEach(function (x) {
+        out.push({ id: x.id, type: "infect", s: x, cat: "infect", group: g, color: "", name: x.name, desc: x.desc,
+          icon: x.icon, in_pool: true, note: x.note || "", no: 0, sum: "" });
+      });
+    });
+    SKI = out;
+    return out;
+  }
+  function skillNameOf(id) {
+    if (!SK) return id;
+    const it = skillItems().filter(function (x) { return x.id === id; })[0];
+    return it ? it.name : id;
+  }
+  function skIcon(it, cls) {
+    const box = el("span", cls);
+    if (it.icon) {
+      const img = document.createElement("img");
+      img.alt = "";
+      img.loading = "lazy";
+      img.src = iconUrl(it.icon);
+      img.addEventListener("error", function () { img.remove(); });
+      box.appendChild(img);
+    }
+    return box;
+  }
+  function chip(text, cls) { return el("span", "sk-chip" + (cls ? " " + cls : ""), text); }
+
+  function paintSkills() {
+    if (!SK) {
+      skList.innerHTML = "";
+      skList.appendChild(el("p", "desk-empty", "讀取技能庫…"));
+      loadSkills().then(function () { if (tab === "skills") paintSkills(); })
+        .catch(function () { skList.innerHTML = ""; skList.appendChild(el("p", "desk-empty", "家裡沒有回應，稍後再試")); });
+      return;
+    }
+    // 篩選列：分類（跟著資料走）、顏色、含未上架
+    skCatsBar.innerHTML = "";
+    [{ id: "all", zh: "全部" }].concat(SK.cats || []).concat([{ id: "infect", zh: "感染" }]).forEach(function (c) {
+      const b = el("button", "mode-btn" + (skCat === c.id ? " is-on" : ""), c.zh);
+      b.type = "button";
+      b.addEventListener("click", function () { skCat = c.id; paintSkills(); });
+      skCatsBar.appendChild(b);
+    });
+    skColorsBar.innerHTML = "";
+    [{ id: "all", zh: "全部顏色" }, { id: "blue", zh: "基礎" }, { id: "red", zh: "倍率" }, { id: "gold", zh: "條件" }, { id: "white", zh: "效果" }]
+      .forEach(function (c) {
+        const b = el("button", "mode-btn" + (skColor === c.id ? " is-on" : ""), c.zh);
+        b.type = "button";
+        b.addEventListener("click", function () { skColor = c.id; paintSkills(); });
+        skColorsBar.appendChild(b);
+      });
+    const all = el("button", "mode-btn" + (skAll ? " is-on" : ""), "含未上架");
+    all.type = "button";
+    all.addEventListener("click", function () { skAll = !skAll; paintSkills(); });
+    skColorsBar.appendChild(all);
+    skViewBtn.textContent = skMode === "list" ? "圖示" : "清單";
+
+    const q = skQ.trim().toLowerCase();
+    const items = skillItems().filter(function (it) {
+      if (!skAll && !it.in_pool) return false;
+      if (skCat !== "all" && it.cat !== skCat) return false;
+      if (skColor !== "all" && it.color !== skColor) return false;
+      if (q) {
+        const hay = (it.name + " " + it.desc + " " + it.id + " " + it.note + " " + it.sum).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    skCount.textContent = "共 " + items.length + " 項" + (skAll ? "" : "（不含未上架）");
+    skList.innerHTML = "";
+    skList.className = skMode === "grid" ? "sk-grid" : "sk-rows";
+    if (!items.length) { skList.className = ""; skList.appendChild(el("p", "desk-empty", "沒有符合的技能")); return; }
+    items.forEach(function (it) {
+      if (skMode === "grid") {
+        const t = el("button", "sk-tile");
+        t.type = "button";
+        t.appendChild(skIcon(it, "sk-tile-ico"));
+        t.appendChild(el("span", "sk-tile-name", it.name));
+        t.addEventListener("click", function () { openSkill(it.id); });
+        skList.appendChild(t);
+        return;
+      }
+      const row = el("button", "sk-row" + (it.in_pool ? "" : " is-off"));
+      row.type = "button";
+      row.appendChild(skIcon(it, "sk-ico"));
+      const main = el("div", "sk-main");
+      const top = el("p", "sk-name");
+      top.appendChild(el("span", null, it.name));
+      if (it.type === "skill") top.appendChild(chip(COLOR_ZH[it.color] || "", "c-" + it.color));
+      else top.appendChild(chip("感染・" + (INF_ZH[it.group] || ""), "c-inf"));
+      if (!it.in_pool) top.appendChild(chip("未上架", "c-off"));
+      main.appendChild(top);
+      main.appendChild(el("p", "sk-desc", it.desc || ""));
+      if (it.sum) main.appendChild(el("p", "sk-sum", it.sum));
+      row.appendChild(main);
+      const n = ISSUES.filter(function (r) { return r.skill === it.id && r.status !== "done" && r.status !== "hold"; }).length;
+      if (n) row.appendChild(el("span", "issue-talk", String(n)));
+      row.addEventListener("click", function () { openSkill(it.id); });
+      skList.appendChild(row);
+    });
+  }
+  skSearch.addEventListener("input", function () { skQ = skSearch.value || ""; if (tab === "skills") paintSkills(); });
+  skViewBtn.addEventListener("click", function () { skMode = skMode === "list" ? "grid" : "list"; paintSkills(); });
+
+  function lvGrid(levels, label) {
+    const box = el("div", "lv-box");
+    if (label) box.appendChild(el("p", "lv-label", label));
+    const g = el("div", "lv-grid");
+    levels.forEach(function (l) {
+      const c = el("span", "lv-cell t" + (l.tier || 1));
+      c.appendChild(el("b", null, "LV" + l.lv));
+      c.appendChild(el("i", null, l.text));
+      g.appendChild(c);
+    });
+    box.appendChild(g);
+    return box;
+  }
+
+  function openSkill(id) {
+    loadSkills().then(function () {
+      const it = skillItems().filter(function (x) { return x.id === id; })[0];
+      if (!it) { flash("找不到這張技能卡"); return; }
+      actTitle.textContent = it.type === "skill" ? "技能 " + String(it.no).padStart(3, "0") : "感染・" + (INF_ZH[it.group] || "");
+      actBody.innerHTML = "";
+      const head = el("div", "sk-head");
+      head.appendChild(skIcon(it, "sk-ico big"));
+      const hm = el("div", "sk-head-main");
+      hm.appendChild(el("p", "sheet-title", it.name));
+      const chips = el("p", "sk-chips");
+      if (it.type === "skill") {
+        chips.appendChild(chip(COLOR_ZH[it.color] || "", "c-" + it.color));
+        const cz = (SK.cats || []).filter(function (c) { return c.id === it.cat; })[0];
+        if (cz) chips.appendChild(chip(cz.zh));
+        chips.appendChild(chip("最高 LV" + it.s.max));
+      }
+      chips.appendChild(chip(it.in_pool ? "在牌池" : "未上架", it.in_pool ? "" : "c-off"));
+      hm.appendChild(chips);
+      head.appendChild(hm);
+      actBody.appendChild(head);
+      if (it.desc) actBody.appendChild(el("p", "sheet-body", it.desc));
+      if (it.type === "skill" && it.s.summary) {
+        actBody.appendChild(el("p", "sk-line", "第 1 級　" + it.s.summary.lv1));
+        actBody.appendChild(el("p", "sk-line", "滿級　　" + it.s.summary.max));
+        if (it.s.second && it.s.second.summary) {
+          actBody.appendChild(el("p", "sk-line", "追加效果（" + it.s.second.at + " 級起）　" + it.s.second.summary.at + " → " + it.s.second.summary.max));
+        }
+      }
+      if (it.note) actBody.appendChild(el("p", "sk-note", it.note));
+      if (it.type === "skill" && it.s.levels && it.s.levels.length) {
+        actBody.appendChild(lvGrid(it.s.levels, "各級數值" + (it.s.levels_label ? "：" + it.s.levels_label : "")));
+        if (it.s.second && it.s.second.levels) {
+          actBody.appendChild(lvGrid(it.s.second.levels, "追加效果" + (it.s.second.label ? "：" + it.s.second.label : "")));
+        }
+      }
+      // 這張卡的相關議題（含已結案的，排在後面）
+      const rel = ISSUES.filter(function (r) { return r.skill === it.id; })
+        .sort(function (a, b) { return (b.up || "").localeCompare(a.up || ""); });
+      actBody.appendChild(el("p", "sk-sec", "這張卡的議題" + (rel.length ? "（" + rel.length + "）" : "")));
+      if (!rel.length) actBody.appendChild(el("p", "desk-hint", "還沒有。想改什麼就在下面寫，會開成一條議題。"));
+      rel.forEach(function (r) { actBody.appendChild(issueRow(r, true)); });
+      // 對這張卡提需求：開成議題（分類卡牌、掛著這張卡）
+      actBody.appendChild(el("p", "sk-sec", "對這張卡提需求"));
+      let kindPick2 = "num";
+      const kinds = el("div", "mode-bar desk-filters");
+      [{ id: "num", zh: "數值" }, { id: "art", zh: "圖示・名字" }, { id: "feat", zh: "其他" }].forEach(function (k) {
+        const b = el("button", "mode-btn" + (kindPick2 === k.id ? " is-on" : ""), k.zh);
+        b.type = "button";
+        b.addEventListener("click", function () {
+          kindPick2 = k.id;
+          [].forEach.call(kinds.children, function (x) { x.classList.remove("is-on"); });
+          b.classList.add("is-on");
+        });
+        kinds.appendChild(b);
+      });
+      actBody.appendChild(kinds);
+      const form = el("form", "apple-row sheet-say");
+      const input = el("input");
+      input.maxLength = 800;
+      input.placeholder = "這張要怎麼改";
+      input.autocomplete = "off";
+      input.enterKeyHint = "send";
+      input.addEventListener("focus", keepInputVisible);
+      form.appendChild(input);
+      const go = el("button", "apple-next");
+      go.type = "submit";
+      go.setAttribute("aria-label", "送出");
+      go.innerHTML = '<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18"/><path d="M15.2 11.5L22.5 18l-7.3 6.5"/></svg>';
+      form.appendChild(go);
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        const text = (input.value || "").trim();
+        if (!text) return;
+        input.value = "";
+        input.blur();
+        post("/api/issue", { title: "【" + it.name + "】" + text.split("\n")[0].slice(0, 60), body: text, kind: kindPick2,
+          area: "卡牌", status: "inbox", skill: it.id })
+          .then(function (res) {
+            if (!res.res || !res.res.ok) throw new Error("no");
+            flash("已開成議題 " + ((res.j && res.j.issue && res.j.issue.id) || ""));
+            return load(false).then(function () { openSkill(it.id); });
+          })
+          .catch(function () { flash("沒送出去，再試一次"); input.value = text; });
+      });
+      actBody.appendChild(form);
+      actMask.hidden = false;
+      actBody.scrollTop = 0;
+    }).catch(function () { flash("家裡沒有回應"); });
   }
 
   // 手機鍵盤要幾百毫秒才升完。共用的 gate.js 只在點下去那一刻檢查一次「輸入框有沒有被擋住」，

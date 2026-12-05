@@ -354,3 +354,148 @@ button.sheet-act:active { background: #f3f3f3; }
   background: var(--tile-void);
   color: var(--mute);
 }
+
+/* ---- 技能庫分頁 */
+.sk-tools { display: flex; gap: 8px; margin: 0 0 10px; }
+.sk-search {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.sk-search:focus { box-shadow: inset 0 0 0 1.5px var(--accent); }
+button.sk-view {
+  flex: 0 0 auto;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  font-size: 13px;
+  font-weight: 600;
+}
+#skCount { margin: 2px 0 10px; }
+
+.sk-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  text-align: left;
+}
+.sk-row:active { background: #f6f6f6; }
+.sk-row.is-off { opacity: 0.62; }
+.sk-ico {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #15181d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.sk-ico img { width: 74%; height: 74%; object-fit: contain; display: block; }
+.sk-ico.big { flex-basis: 72px; width: 72px; height: 72px; border-radius: 16px; }
+.sk-main { flex: 1 1 auto; min-width: 0; }
+.sk-name {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.sk-desc { margin: 2px 0 0; font-size: 13px; line-height: 1.45; }
+.sk-sum { margin: 2px 0 0; font-size: 12px; color: var(--mute); }
+.sk-chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--tile-void);
+  color: var(--mute);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.sk-chip.c-blue { background: #e7effc; color: #2670e2; }
+.sk-chip.c-red { background: #fbe9e8; color: #dc2e2a; }
+.sk-chip.c-gold { background: #fbf1d9; color: #a7790c; }
+.sk-chip.c-white { background: #efefef; color: #555; }
+.sk-chip.c-inf { background: #efe6fa; color: #6a3fb0; }
+.sk-chip.c-off { background: #eee; color: #888; }
+
+.sk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+button.sk-tile {
+  aspect-ratio: 1 / 1.1;
+  border-radius: 14px;
+  background: #15181d;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+}
+.sk-tile-ico { width: 54%; aspect-ratio: 1; display: block; }
+.sk-tile-ico img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.sk-tile-name { font-size: 12px; line-height: 1.3; text-align: center; }
+.sk-legacy { margin: 18px 0 0; text-align: center; }
+.sk-legacy a { color: var(--accent); }
+
+/* 詳情卡 */
+.sk-head { display: flex; align-items: center; gap: 12px; }
+.sk-head-main { min-width: 0; }
+.sk-head-main .sheet-title { margin: 0; }
+.sk-chips { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.sk-line { margin: 6px 0 0; font-size: 14px; line-height: 1.5; }
+.sk-note {
+  margin: var(--sheet-gap, 12px) 0 0;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: #fbf4f8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.sk-sec {
+  margin: calc(var(--sheet-gap, 12px) * 1.5) 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mute);
+}
+.lv-box { margin: var(--sheet-gap, 12px) 0 0; }
+.lv-label { margin: 0 0 6px; font-size: 12px; font-weight: 700; color: var(--mute); }
+.lv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.lv-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 2px;
+  border-radius: 10px;
+  background: #f1f1f1;
+}
+.lv-cell b { font-size: 10px; font-weight: 600; color: var(--mute); }
+.lv-cell i { font-style: normal; font-size: 12px; font-weight: 600; }
+.lv-cell.t2 { background: #e6f3ea; }
+.lv-cell.t3 { background: #e4eefc; }
+.lv-cell.t4 { background: #efe6fa; }
+.lv-cell.t5 { background: #fbebd8; }
+button.sheet-skill { margin: var(--sheet-gap, 12px) 0 0; }

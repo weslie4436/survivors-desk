@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="./app.css?v=3"/>
-<link rel="stylesheet" href="./board.css?v=7"/>
+<link rel="stylesheet" href="./board.css?v=8"/>
 <script src="./config.js?v=1796373862"></script>
 <script>
 (function () {
@@ -85,12 +85,6 @@
       <p class="desk-name">製作台</p>
       <p class="desk-now" id="deskNow"></p>
     </div>
-    <a class="ins-icon desk-skills" href="./skills.html" aria-label="技能庫">
-      <span class="ins-ring"></span>
-      <span class="ins-face">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/></g></svg>
-      </span>
-    </a>
   </header>
 
   <div class="mode-bar desk-tabs" id="tabs" hidden></div>
@@ -107,6 +101,18 @@
 
   <section class="desk-tab" id="tab-asks" hidden>
     <div class="ask-list" id="askList"></div>
+  </section>
+
+  <section class="desk-tab" id="tab-skills" hidden>
+    <div class="sk-tools">
+      <input id="skSearch" class="sk-search" type="search" placeholder="搜尋技能（名字、效果、編號）" autocomplete="off" enterkeyhint="search"/>
+      <button type="button" class="sk-view" id="skView" aria-label="切換清單與圖示檢視"></button>
+    </div>
+    <div class="mode-bar desk-filters" id="skCats"></div>
+    <div class="mode-bar desk-filters" id="skColors"></div>
+    <p class="desk-hint" id="skCount"></p>
+    <div id="skList"></div>
+    <p class="desk-hint sk-legacy"><a href="./skills.html">舊的圖示檢視（挑圖換圖用）</a></p>
   </section>
 </div>
 
@@ -138,6 +144,6 @@
 
 <script src="./mark.js?v=3"></script>
 <script src="./gate.js?v=3"></script>
-<script src="./board.js?v=6"></script>
+<script src="./board.js?v=8"></script>
 </body>
 </html>
