@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#05090b">
 <title>倖存者們 v7 介面樣稿 B</title>
-<link rel="stylesheet" href="v7b.css?v=1">
+<link rel="stylesheet" href="v7b.css?v=2">
 </head>
 <body>
 
@@ -39,8 +39,8 @@
 </defs></svg>
 
 <header class="page-top">
-  <div class="brand">倖存者們 <b>v7</b> 介面樣稿 <span class="tag">B 版・12-09</span></div>
-  <div class="hint">十個畫面，一屏一張。橫放手機看最清楚；每張畫面下方是設計說明與要你決定的事。</div>
+  <div class="brand">倖存者們 <b>v7</b> 介面樣稿 <span class="tag">B 版・第 2 修・12-09</span></div>
+  <div class="hint">十個畫面，一屏一張。橫放手機看最清楚；每張畫面下方是設計說明、已確認的事，以及還要你決定的事。</div>
 </header>
 
 <nav class="chips" id="chips" aria-label="畫面切換"></nav>
@@ -104,16 +104,15 @@
       <ul>
         <li>上方只放場上資訊：感染條、本局時間、擊殺數、敵人頭上血條。玩家自己的資訊集中右下角。</li>
         <li>感染條是單一條，持續上升，滿了即判定失守；殺敵與疫苗把它壓回去。</li>
-        <li>體力條改放在角色頭上，不再佔用畫面邊框。</li>
+        <li>體力條放在角色頭上，不佔用畫面邊框。</li>
         <li>FEVER 未發動時畫面上沒有任何量表。彈藥、彈匣、換彈、刀械耐久全部移除。</li>
-        <li>六格技能常駐在右下，圖示下方的小方塊代表等級。</li>
       </ul>
-      <h3>要你決定</h3>
-      <ol>
-        <li>感染條留在畫面正上方，還是移到右下與玩家資訊同一區？</li>
-        <li>六格技能要常駐，還是平時收起、取得新卡時才浮現數秒？</li>
-        <li>持有金額要不要在局內顯示（錢只用在局外強化）？</li>
-      </ol>
+      <h3 class="ok">已確認（12-09）</h3>
+      <ul class="done">
+        <li>感染條留在畫面正上方。</li>
+        <li>六格技能常駐顯示。</li>
+        <li>持有金額在局內顯示。</li>
+      </ul>
     </aside>
   </div>
 </section>
@@ -125,34 +124,42 @@
     <div class="stagewrap"><div class="stage">
       <div class="scene scene-ground"></div>
 
-      <div class="drop" style="left:12%;top:58%" data-c="xp"><div class="ring"></div><div class="float"><svg class="gi"><use href="#i-exp"/></svg></div><div class="dlbl">經驗</div></div>
-      <div class="drop" style="left:26%;top:74%" data-c="hp"><div class="ring"></div><div class="float"><svg class="gi"><use href="#i-herb"/></svg></div><div class="dlbl">體力</div></div>
-      <div class="drop" style="left:38%;top:44%" data-c="nade"><div class="ring"></div><div class="float"><svg class="gi"><use href="#i-grenade"/></svg></div><div class="dlbl">手榴彈</div></div>
-      <div class="drop" style="left:62%;top:70%" data-c="vac"><div class="ring"></div><div class="float"><svg class="gi"><use href="#i-vaccine"/></svg></div><div class="dlbl">疫苗</div></div>
-      <div class="drop big" style="left:76%;top:48%" data-c="case"><div class="ring"></div><div class="float"><svg class="gi"><use href="#i-case"/></svg></div><div class="dlbl">武器箱</div></div>
+      <div class="drop small" style="left:9%;top:54%" data-c="xp"><div class="ring"></div><div class="float"><svg class="gi"><use href="#i-exp"/></svg></div></div>
+      <div class="drop small" style="left:17%;top:66%" data-c="xp"><div class="ring"></div><div class="float"><svg class="gi"><use href="#i-exp"/></svg></div><div class="dlbl">經驗</div></div>
+      <div class="drop small" style="left:25%;top:50%" data-c="xp"><div class="ring"></div><div class="float"><svg class="gi"><use href="#i-exp"/></svg></div></div>
+      <div class="drop small" style="left:33%;top:72%" data-c="xp"><div class="ring"></div><div class="float"><svg class="gi"><use href="#i-exp"/></svg></div></div>
+      <div class="drop" style="left:45%;top:44%" data-c="nade"><div class="ring"></div><div class="float"><svg class="gi"><use href="#i-grenade"/></svg></div><div class="dlbl">手榴彈</div></div>
+      <div class="drop" style="left:20%;top:80%" data-c="hp"><div class="ring"></div><div class="float"><svg class="gi"><use href="#i-herb"/></svg></div><div class="dlbl">體力</div></div>
+      <div class="drop small" style="left:67%;top:80%" data-c="cash"><div class="ring"></div><div class="float"><svg class="gi"><use href="#i-coin"/></svg></div><div class="dlbl">金錢（少量）</div></div>
+      <div class="drop" style="left:63%;top:58%" data-c="vac"><div class="ring"></div><div class="float"><svg class="gi"><use href="#i-vaccine"/></svg></div><div class="dlbl">疫苗</div></div>
+      <div class="drop big" style="left:78%;top:46%" data-c="case"><div class="ring"></div><div class="float"><svg class="gi"><use href="#i-case"/></svg></div><div class="dlbl">武器箱</div></div>
       <div class="drop big locked" style="left:91%;top:76%" data-c="lock"><div class="ring"></div><div class="float"><svg class="gi"><use href="#i-lock"/></svg></div><div class="dlbl">首領掉落</div></div>
 
       <div class="hero drops-hero">
         <div class="pickring"></div>
         <div class="hero-body"></div>
       </div>
-      <div class="anno" style="left:3%;top:8%">樣稿註記：地面投影環＋浮空半透明物件，緩慢上下浮動並旋轉。走近自動拾取，虛線環＝吸取範圍。</div>
-      <div class="anno dim" style="right:3%;bottom:6%">圖示為暫代線稿，正式版改用遊戲既有小物品模型或生圖素材</div>
+      <div class="anno" style="left:3%;top:7%;max-width:27em">樣稿註記：地面投影環＋浮空半透明物件，緩慢上下浮動並旋轉。走近自動拾取，虛線環＝吸取範圍。</div>
+      <div class="anno dim" style="right:3%;top:7%;max-width:21em">圖示為暫代線稿，正式版改用遊戲既有小物品模型或生圖素材</div>
     </div></div>
 
     <aside class="note">
       <h3>設計說明</h3>
       <ul>
         <li>掉落物不是遊戲的道具，是模組自己的投影：地面一圈環，上方浮著半透明物件。</li>
-        <li>種類只靠顏色與外形辨識，不寫文字（樣稿上的字只是標示給你看）。</li>
-        <li>玩家腳下的虛線環是吸取範圍，走進去就自動拾取，不需按鍵。</li>
-        <li>首領才會掉的高級武器箱用紅環標示，與一般掉落物區隔。</li>
+        <li>經驗改成「多而小」：環與物件都縮一號，滿場也不會蓋住畫面。</li>
+        <li>金錢掉落量少。打怪本身就有基礎收入，撿到的是額外的，用來獎勵移動。</li>
+        <li>首領才會掉的高級武器箱用紅環，與一般掉落物區隔。</li>
+      </ul>
+      <h3 class="ok">已確認（12-09）</h3>
+      <ul class="done">
+        <li>經驗投影多而小，不蓋畫面。</li>
+        <li>金錢少量掉落，撿到＝額外收入。</li>
+        <li>三秒一圈的浮動與旋轉維持。</li>
       </ul>
       <h3>要你決定</h3>
       <ol>
-        <li>投影環一律同尺寸，還是依價值放大（武器箱最大）？</li>
-        <li>經驗與金錢數量多時，要不要自動合併成一顆較大的投影，避免畫面雜亂？</li>
-        <li>目前三秒一圈的旋轉與浮動幅度，太靜還是太吵？</li>
+        <li>同一處堆了很多經驗時，要不要自動合併成一顆大的？</li>
       </ol>
     </aside>
   </div>
@@ -171,11 +178,7 @@
           <div class="infect-head"><span class="lbl">感染</span><span class="val">68<i>%</i></span><span class="pause-tag">暫停上升</span></div>
           <div class="bar bar-infect brk"><div class="track"><div class="fill" style="width:68%"></div></div></div>
         </div>
-        <div class="fev-bar-wrap">
-          <div class="fev-head"><span class="fev-name">FEVER</span><span class="mono fev-t">09.4<i>s</i></span></div>
-          <div class="bar bar-fever brk"><div class="track"><div class="fill" style="width:62%"></div></div></div>
-          <div class="fev-foot">命中延長・效率 <span class="mono">58%</span></div>
-        </div>
+        <div class="timeline"><span class="mono t">07:12</span><span class="sep"></span><svg class="gi"><use href="#i-skull"/></svg><span class="mono">231</span></div>
       </div>
 
       <div class="foe" style="left:22%;top:44%"><div class="foe-bar"><i style="width:40%"></i></div><div class="foe-body"></div></div>
@@ -186,7 +189,13 @@
       <div class="pop p2 mono">+0.3s</div>
       <div class="pop p3 mono dmg">182</div>
 
+      <!-- FEVER 倒數跟著角色，不放感染條下方 -->
       <div class="hero">
+        <div class="fev-mini">
+          <div class="fm-head"><span class="fm-name">FEVER</span><span class="mono fm-t">09.4</span></div>
+          <div class="bar bar-fever brk"><div class="track"><div class="fill" style="width:62%"></div></div></div>
+          <div class="fm-foot">命中延長・效率 <span class="mono">58%</span></div>
+        </div>
         <div class="hp brk"><div class="track"><div class="fill" style="width:78%"></div></div></div>
         <div class="hero-body hot"></div>
       </div>
@@ -209,55 +218,56 @@
         </div>
       </div>
 
-      <div class="anno" style="left:3%;bottom:6%">樣稿註記：撿到道具即發動。無白閃、無放射線，只有邊緣光暈脈動。</div>
+      <div class="anno" style="left:3%;bottom:6%">樣稿註記：撿到道具即發動。倒數條跟著角色走，和體力條同一區。</div>
     </div></div>
 
     <aside class="note">
       <h3>設計說明</h3>
       <ul>
-        <li>發動瞬間畫面四周浮出青黃光暈，以約一秒一次的節拍緩慢脈動；不使用白閃與放射光。</li>
-        <li>倒數條只在發動期間出現，平時畫面上沒有 FEVER 量表。</li>
-        <li>命中延長的秒數以小字浮現，旁邊寫出目前的延長效率，讓玩家看得出效率遞減。</li>
+        <li>倒數條移到角色身上，疊在體力條上方，跟著人物走；感染條下方維持乾淨。</li>
+        <li>倒數條比體力條略粗、用琥珀色，兩條一眼分得出來。</li>
+        <li>發動期間畫面四周浮出青黃光暈，約一秒一次的節拍脈動；不使用白閃與放射光。</li>
+        <li>命中延長的秒數以小字浮現，旁邊寫出目前的延長效率。</li>
         <li>感染條在期間停止上升，以「暫停上升」標籤說明，不另開畫面。</li>
+      </ul>
+      <h3 class="ok">已確認（12-09）</h3>
+      <ul class="done">
+        <li>倒數不放感染條正下方，改放角色附近。</li>
       </ul>
       <h3>要你決定</h3>
       <ol>
-        <li>光暈現在偏弱，要不要加強？要不要隨剩餘時間變淡當成第二個提示？</li>
-        <li>延長效率要寫百分比，還是只用條的顏色由黃轉淡表示？</li>
-        <li>要不要顯示「本次已延長 X 秒」的累計數字？</li>
+        <li>光暈強度夠不夠？要不要隨剩餘時間變淡，當成第二個提示？</li>
+        <li>延長效率寫百分比，還是只用條的顏色由黃轉淡表示？</li>
       </ol>
     </aside>
   </div>
 </section>
 
-<!-- ============ 04 選陣營 ============ -->
-<section class="screen" id="s4" data-title="升級・選陣營">
-  <div class="shead"><span class="num">04</span><h2>升級・第一段：選陣營</h2><button class="zoombtn" type="button">放大</button></div>
+<!-- ============ 04 選組織 ============ -->
+<section class="screen" id="s4" data-title="升級・選組織">
+  <div class="shead"><span class="num">04</span><h2>升級・第一段：選組織</h2><button class="zoombtn" type="button">放大</button></div>
   <div class="sbody">
     <div class="stagewrap"><div class="stage">
       <div class="scene scene-dark"></div>
       <div class="pick-head">
         <div class="pick-mark"></div>
-        <div class="pick-ttl">選擇陣營</div>
-        <div class="pick-sub">LV.8 <span class="arrow">→</span> LV.9　本局陣營 <span class="mono">3 / 3</span></div>
+        <div class="pick-ttl">選擇組織</div>
+        <div class="pick-sub">LV.8 <span class="arrow">→</span> LV.9　<span class="dimtxt">五個組織隨機取三</span></div>
       </div>
 
-      <div class="fac-row">
-        <div class="fac" data-f="uss">
-          <div class="fband"></div><div class="fswatch"></div>
-          <div class="ficon"><svg class="gi"><use href="#i-virus"/></svg></div>
-          <div class="fname">U.S.S.</div>
-          <div class="fdesc">以感染換取火力</div>
-          <div class="fwpn"><svg class="gi"><use href="#i-smg"/></svg><svg class="gi"><use href="#i-rifle"/></svg></div>
-          <div class="fheld">已取得 <span class="mono">3</span></div>
-        </div>
+      <div class="org-slots">
+        <div class="os done" data-f="uss"><i>主</i><span>U.S.S.</span></div>
+        <div class="os now"><i>副</i><span>選擇中</span></div>
+        <div class="os"><i>輔助</i><span>未選</span></div>
+      </div>
+
+      <div class="fac-row three">
         <div class="fac" data-f="bsaa">
           <div class="fband"></div><div class="fswatch"></div>
           <div class="ficon"><svg class="gi"><use href="#i-grenade"/></svg></div>
           <div class="fname">B.S.A.A.</div>
           <div class="fdesc">重火力與爆破</div>
           <div class="fwpn"><svg class="gi"><use href="#i-magnum"/></svg><svg class="gi"><use href="#i-shotgun"/></svg></div>
-          <div class="fheld">已取得 <span class="mono">2</span></div>
         </div>
         <div class="fac sel" data-f="rpd">
           <div class="fband"></div><div class="fswatch"></div>
@@ -265,44 +275,40 @@
           <div class="fname">R.P.D.</div>
           <div class="fdesc">延長與強化 FEVER</div>
           <div class="fwpn"><svg class="gi"><use href="#i-pistol"/></svg><svg class="gi"><use href="#i-shotgun"/></svg></div>
-          <div class="fheld">已取得 <span class="mono">1</span></div>
           <div class="fcorner"></div>
         </div>
-        <div class="fac off" data-f="terra">
+        <div class="fac" data-f="terra">
           <div class="fband"></div><div class="fswatch"></div>
           <div class="ficon"><svg class="gi"><use href="#i-flash"/></svg></div>
           <div class="fname">TerraSave</div>
           <div class="fdesc">保命與閃光彈</div>
           <div class="fwpn"><svg class="gi"><use href="#i-rifle"/></svg><svg class="gi"><use href="#i-magnum"/></svg></div>
-          <div class="flock">本局陣營已滿</div>
-        </div>
-        <div class="fac off" data-f="fbi">
-          <div class="fband"></div><div class="fswatch"></div>
-          <div class="ficon"><svg class="gi"><use href="#i-knife"/></svg></div>
-          <div class="fname">F.B.I.</div>
-          <div class="fdesc">近身與各式輔助</div>
-          <div class="fwpn"><svg class="gi"><use href="#i-pistol"/></svg><svg class="gi"><use href="#i-knife"/></svg></div>
-          <div class="flock">本局陣營已滿</div>
         </div>
       </div>
 
-      <div class="pick-foot"><span class="keycap">A</span> 選擇陣營　<span class="dimtxt">按鍵圖以遊戲原生圖示替換</span></div>
-      <div class="anno" style="left:3%;top:4%;max-width:22em">樣稿註記：卡身維持暗底，陣營色只用在上緣色帶、角落色塊與名稱。</div>
+      <div class="pick-rules">開局不帶組織　<span class="dot"></span>　已選過的不再出現　<span class="dot"></span>　選滿三個後，升級直接進選卡</div>
+      <div class="pick-foot"><span class="keycap">A</span> 加入組織　<span class="dimtxt">按鍵圖以遊戲原生圖示替換</span></div>
+      <div class="anno" style="left:3%;top:4%;max-width:21em">樣稿註記：這是本局第 2 個組織。F.B.I. 與已選的 U.S.S. 這次沒抽到。</div>
     </div></div>
 
     <aside class="note">
       <h3>設計說明</h3>
       <ul>
-        <li>升級分兩段。第一段只選陣營，五張大卡並排，尺寸一致。</li>
-        <li>一局最多三個陣營。圖上示範的是已滿的情況：TerraSave 與 F.B.I. 反灰並寫出原因，不能選。</li>
-        <li>每張卡寫一句定位與兩種對應武器，不寫長說明。</li>
-        <li>照 ARC Raiders 的做法，陣營色只佔上緣色帶與角落小色塊，不整張染色，才和 MGS V 的皮相容。</li>
+        <li>照巨人殺手：開局不帶組織，升級觸發組織選擇時，五個組織隨機出三個，三選一。</li>
+        <li>已選過的組織不再進抽選；選滿三個為止，之後升級直接進選卡。</li>
+        <li>上方三格是本局的組織位：主職業、副職業、輔助職業。玩家用這三系過完這一局。</li>
+        <li>不給組織重抽。打不順就下一局換搭配，不是在同一局裡跨組織試。</li>
+        <li>卡身維持暗底，組織色只用在上緣色帶、角落色塊與名稱。</li>
+      </ul>
+      <h3 class="ok">已確認（12-09）</h3>
+      <ul class="done">
+        <li>五取三、三選一；已選過的不再出現；選滿三個。</li>
+        <li>不提供組織重抽。</li>
       </ul>
       <h3>要你決定</h3>
       <ol>
-        <li>陣營色是我暫定的。心智圖上已有顏色，請指定這五色。</li>
-        <li>陣營滿了之後，未選陣營要完全反灰（現在這樣），還是仍可選、但只發已持有陣營的卡？</li>
-        <li>要不要給「重抽陣營」的次數（參考輪迴保險公司的重置）？</li>
+        <li>組織色是我暫定的。心智圖上已有顏色，請指定這五色。</li>
+        <li>主、副、輔助只是取得先後的名稱，還是真的有差別（例如主職業的卡出現率較高）？</li>
       </ol>
     </aside>
   </div>
@@ -317,14 +323,13 @@
       <div class="pick-head">
         <div class="pick-mark"></div>
         <div class="pick-ttl">U.S.S. <span class="thin">／ 選擇強化</span></div>
-        <div class="pick-sub">LV.8 <span class="arrow">→</span> LV.9</div>
       </div>
 
       <div class="fac-side">
-        <div class="fs-ttl">本局陣營</div>
+        <div class="fs-ttl">本局組織</div>
         <div class="fs-row on" data-f="uss"><i></i>U.S.S.<span class="mono">3</span></div>
-        <div class="fs-row" data-f="bsaa"><i></i>B.S.A.A.<span class="mono">2</span></div>
-        <div class="fs-row" data-f="rpd"><i></i>R.P.D.<span class="mono">1</span></div>
+        <div class="fs-row" data-f="rpd"><i></i>R.P.D.<span class="mono">2</span></div>
+        <div class="fs-row" data-f="bsaa"><i></i>B.S.A.A.<span class="mono">1</span></div>
       </div>
 
       <div class="card-row">
@@ -332,18 +337,16 @@
           <div class="cband" data-f="uss"></div><div class="cswatch" data-f="uss"></div>
           <div class="cicon"><svg class="gi"><use href="#i-badge"/></svg></div>
           <div class="cname">U.S.S. 徽章</div>
-          <div class="clv">Lv.3 <span class="arrow">→</span> Lv.4</div>
           <div class="cdesc">槍械傷害提高。</div>
-          <div class="cnum"><span class="mono old">21</span><span class="arrow">→</span><span class="mono new">31</span></div>
+          <div class="gain">傷害 <b>+6%</b></div>
           <div class="cpips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="nxt"></i><i></i><i></i><i></i><i></i></div>
         </div>
         <div class="card">
           <div class="cband" data-f="uss"></div><div class="cswatch" data-f="uss"></div>
           <div class="cicon"><svg class="gi"><use href="#i-smg"/></svg></div>
           <div class="cname">戰術護肩</div>
-          <div class="clv">Lv.2 <span class="arrow">→</span> Lv.3</div>
           <div class="cdesc">衝鋒槍傷害提高。</div>
-          <div class="cnum"><span class="mono old">14</span><span class="arrow">→</span><span class="mono new">21</span></div>
+          <div class="gain">衝鋒槍 <b>+7%</b></div>
           <div class="cpips"><i class="on"></i><i class="on"></i><i class="nxt"></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
         <div class="card sel">
@@ -351,31 +354,33 @@
           <div class="cnew">新</div>
           <div class="cicon"><svg class="gi"><use href="#i-virus"/></svg></div>
           <div class="cname">鎮壓火力</div>
-          <div class="clv">Lv.1</div>
-          <div class="cdesc">持續開火每秒疊一層，傷害提高；停火清空。</div>
-          <div class="cnum"><span class="mono new">每層 +4%</span><span class="dimtxt">最多 5 層</span></div>
+          <div class="cdesc">持續開火會逐層提高傷害，停火清空。</div>
+          <div class="gain">每層 <b>+4%</b></div>
           <div class="cpips"><i class="nxt"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="ccorner"></div>
         </div>
       </div>
 
-      <div class="pick-foot"><span class="keycap">A</span> 取得　<span class="dimtxt">說明一句為限，數值另起一行</span></div>
+      <div class="pick-foot"><span class="keycap">A</span> 取得　<span class="dimtxt">成長只用亮起的等級點與一枚徽章表示，不並列前後數值</span></div>
     </div></div>
 
     <aside class="note">
       <h3>設計說明</h3>
       <ul>
-        <li>第二段固定三選一，卡片尺寸、圖示位置、文字起點完全一致。</li>
-        <li>已持有的卡寫「Lv.3 → Lv.4」與「21 → 31」；沒拿過的卡在右上角標「新」。</li>
-        <li>說明只給一句，數值獨立一行，避免現在那種長句。</li>
-        <li>卡底的小方塊是等級，一格一格點亮，下一級用空心方塊預示（戰錘的做法）。</li>
-        <li>左側常駐顯示本局三個陣營各拿了幾張。</li>
+        <li>拿掉「Lv.3 → Lv.4」與「21 → 31」。玩家不必在選卡時心算。</li>
+        <li>成長只用兩樣東西講：底部的等級點（已得的實心、這次會亮起的描琥珀邊），以及一枚徽章寫這一級帶來什麼。</li>
+        <li>說明一句為限，照戰錘倖存者的卡面密度，不堆數值。</li>
+        <li>沒拿過的卡在右上角標「新」。</li>
+        <li>左側常駐顯示本局三個組織各拿了幾張。</li>
+      </ul>
+      <h3 class="ok">已確認（12-09）</h3>
+      <ul class="done">
+        <li>不要前後值並列，成長用視覺表示。</li>
       </ul>
       <h3>要你決定</h3>
       <ol>
-        <li>數值寫「21 → 31」，還是「+10（21 → 31）」？</li>
         <li>要不要保留「跳過本次升級，改為回復體力」這種替代選項？</li>
-        <li>卡面要不要寫陣營名稱（現在只用上緣色帶表示，靠標題那行辨識）？</li>
+        <li>卡面要不要寫組織名稱（現在只用上緣色帶與角落色塊表示）？</li>
       </ol>
     </aside>
   </div>
@@ -449,11 +454,9 @@
           <div class="infect-head"><span class="lbl">感染</span><span class="val">52<i>%</i></span></div>
           <div class="bar bar-infect brk"><div class="track"><div class="fill" style="width:52%"></div></div></div>
         </div>
+        <div class="clearline"><svg class="gi"><use href="#i-skull"/></svg>首領已擊倒　<span class="dot"></span>　場面清空</div>
         <div class="timeline"><span class="mono t">15:40</span><span class="sep"></span><svg class="gi"><use href="#i-skull"/></svg><span class="mono">431</span></div>
       </div>
-
-      <div class="foe walk a" style="left:20%;top:46%"><div class="foe-bar"><i style="width:88%"></i></div><div class="foe-body"></div></div>
-      <div class="foe walk b" style="left:72%;top:52%"><div class="foe-bar"><i style="width:60%"></i></div><div class="foe-body tall"></div></div>
 
       <div class="hero"><div class="hp brk"><div class="track"><div class="fill" style="width:41%"></div></div></div><div class="hero-body"></div></div>
 
@@ -467,25 +470,26 @@
         </div>
         <div class="hold-txt"><b>長按撤離</b><span>放開即取消・遊戲不會暫停</span></div>
       </div>
-      <div class="hold-foot">不撤離則繼續作戰，直到倒下。</div>
+      <div class="hold-foot">撤離成功 → 短暫黑幕 → 結算　<span class="dimtxt">不撤離則繼續作戰，直到倒下</span></div>
 
-      <div class="anno" style="left:3%;top:30%">樣稿註記：在手機上按住圓環可以試走一次（1.5 秒）。按鍵圖以遊戲原生圖示替換。</div>
+      <div class="anno" style="left:3%;top:30%">樣稿註記：提示只在場面清空後出現，平時不掛著。在手機上按住圓環可以試走一次（1.5 秒）。</div>
     </div></div>
 
     <aside class="note">
       <h3>設計說明</h3>
       <ul>
+        <li>撤離提示只在首領倒下、場面清空後才出現，平時不掛在畫面上。</li>
         <li>撤離是會離開本局的操作，照硬規則只能長按，不做「再按一次確定」。</li>
-        <li>長按期間遊戲照常進行，敵人繼續逼近；放開立刻取消並收起進度環。</li>
-        <li>進度環放在畫面下緣中央，旁邊一行寫清楚不撤離的後果。</li>
+        <li>長按期間遊戲照常進行，不暫停；放開立刻取消並收起進度環。</li>
+        <li>長按完成後短暫黑幕，再進結算。</li>
         <li>按鍵圖為暫代方塊，正式版改用遊戲自己的按鍵圖，並依目前控制器切換。</li>
       </ul>
-      <h3>要你決定</h3>
-      <ol>
-        <li>長按時間現在抓 1.5 秒，太長還是太短？</li>
-        <li>撤離提示要全程顯示，還是只在首領倒下、場面清空後才出現？</li>
-        <li>撤離成功要不要短暫黑幕，或直接進結算？</li>
-      </ol>
+      <h3 class="ok">已確認（12-09）</h3>
+      <ul class="done">
+        <li>長按 1.5 秒。</li>
+        <li>提示只在場面清空後出現。</li>
+        <li>撤離成功先短暫黑幕，再進結算。</li>
+      </ul>
     </aside>
   </div>
 </section>
@@ -505,24 +509,30 @@
         <div class="mg-col plate">
           <div class="mg-ttl"><span class="hmark"></span>倖存者</div>
           <div class="port-big"><svg class="gi"><use href="#i-vest"/></svg><span class="mono">HUNK</span></div>
-          <div class="kv"><span>起始陣營</span><b>U.S.S.</b></div>
-          <div class="kv"><span>起始武器</span><b>衝鋒槍</b></div>
-          <div class="kv"><span>服裝</span><b>標準裝備</b></div>
-          <div class="row-note">克萊兒、里昂尚未解鎖。解鎖條件以各地點的最佳紀錄計算。</div>
+          <div class="cos-ttl">服裝</div>
+          <div class="cos-row">
+            <div class="cos on"><svg class="gi"><use href="#i-vest"/></svg></div>
+            <div class="cos"><svg class="gi"><use href="#i-vest"/></svg></div>
+            <div class="cos"><svg class="gi"><use href="#i-vest"/></svg></div>
+            <div class="cos lock"><svg class="gi"><use href="#i-lock"/></svg></div>
+          </div>
+          <div class="kv"><span>標準裝備</span><b class="mono">1 / 4</b></div>
+          <div class="row-note">克萊兒、里昂尚未解鎖。</div>
         </div>
         <div class="mg-col plate">
           <div class="mg-ttl"><span class="hmark"></span>地點</div>
-          <div class="row">村莊</div>
-          <div class="row on">城堡</div>
-          <div class="row">孤島</div>
-          <div class="row">沼澤</div>
-          <div class="row-note">城堡：空間狹窄，近身敵人比例高。</div>
+          <div class="row">村莊<span class="best mono">16:02</span></div>
+          <div class="row on">城堡<span class="best mono">12:44</span></div>
+          <div class="row">孤島<span class="best mono">09:31</span></div>
+          <div class="row">沼澤<span class="best dim">未挑戰</span></div>
+          <div class="row-note">城堡：空間狹窄，近身敵人比例高。右側數字為最佳存活紀錄。</div>
         </div>
         <div class="mg-col plate">
           <div class="mg-ttl"><span class="hmark"></span>疫情等級</div>
           <div class="diffs">
             <div class="df">I</div><div class="df on">II</div><div class="df">III</div><div class="df">IV</div>
           </div>
+          <div class="df-name">疫情：中度</div>
           <div class="kv"><span>敵人體力</span><b class="mono">140%</b></div>
           <div class="kv"><span>感染速度</span><b class="mono">120%</b></div>
           <div class="kv"><span>收入倍率</span><b class="mono accent">135%</b></div>
@@ -535,23 +545,24 @@
         <div class="step"><i>03</i>難度</div><span class="chev"></span>
         <div class="step go"><i>04</i>出擊<em>長按</em></div>
       </div>
-      <div class="anno" style="right:2.5em;top:1.2em;max-width:24em">樣稿註記：出擊是長按，避免誤觸離開基地。</div>
+      <div class="anno" style="right:2.5em;top:1.2em;max-width:24em">樣稿註記：服裝併在選角站；出擊是長按。</div>
     </div></div>
 
     <aside class="note">
       <h3>設計說明</h3>
       <ul>
         <li>局外只剩一條流程列：選角、選關、難度、出擊，當前站以亮色與括號標示（YAZS 的做法）。</li>
-        <li>難度直接列出倍率，讓玩家先看到代價與報酬，不必自己猜。</li>
-        <li>三欄的標題、欄寬、列高統一；地點只有四處，先用清單，不做地圖。</li>
+        <li>服裝併進選角站，用一排小縮圖，不另闢一站。</li>
+        <li>地點右側顯示最佳存活紀錄，當成回訪與解鎖的理由。</li>
+        <li>難度沿用「疫情：輕度～極度」，並直接列出倍率。</li>
         <li>出擊是離開基地的操作，用長按。</li>
       </ul>
-      <h3>要你決定</h3>
-      <ol>
-        <li>服裝選擇併在「選角」站裡，還是另闢一站？</li>
-        <li>難度沿用 I～IV 加「疫情：輕度～極度」的說法嗎？</li>
-        <li>地點清單要不要顯示各地點的最佳紀錄，當成解鎖與回訪的理由？</li>
-      </ol>
+      <h3 class="ok">已確認（12-09）</h3>
+      <ul class="done">
+        <li>服裝併在選角站。</li>
+        <li>難度沿用「疫情：輕度～極度」。</li>
+        <li>地點顯示最佳紀錄。</li>
+      </ul>
     </aside>
   </div>
 </section>
@@ -575,29 +586,30 @@
           <div class="td-icon"><svg class="gi"><use href="#i-vest"/></svg></div>
           <div class="td-desc">每級提高體力上限 4%。</div>
           <div class="td-pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="nxt"></i><i></i><i></i><i></i><i></i></div>
-          <div class="td-row"><span>目前</span><b class="mono">+12%</b></div>
-          <div class="td-row"><span>下一級</span><b class="mono ok">+16%</b></div>
+          <div class="td-row"><span>下一級</span><b class="mono ok">體力上限 +4%</b></div>
           <div class="td-row"><span>費用</span><b class="mono accent">600</b></div>
+          <div class="td-row"><span>退還</span><b>全額</b></div>
           <div class="td-btns"><span class="btn pri">購買</span><span class="btn">退還<em>長按</em></span></div>
         </div>
       </div>
-      <div class="anno" style="left:2.5em;bottom:1em;max-width:none;right:2.5em">樣稿註記：退還是長按。格子三態＝已購（實心方塊）／可購（亮框）／未解鎖（暗＋鎖）。</div>
+      <div class="anno" style="left:2.5em;bottom:1em;max-width:none;right:2.5em">樣稿註記：二十四格，全角色共用。退還是長按、全額退回。</div>
     </div></div>
 
     <aside class="note">
       <h3>設計說明</h3>
       <ul>
-        <li>照戰錘倖存者，局外強化收成一頁格子陣，用錢買等級、可退還；沒有樹狀圖、沒有分頁。</li>
+        <li>照戰錘倖存者，局外強化收成一頁格子陣：二十四格，用錢買等級；沒有樹狀圖、沒有分頁。</li>
         <li>每格三態：已購、可購、未解鎖。等級用小方塊，一格一格點亮。</li>
-        <li>右側是選取格的細節：目前值、下一級值、費用，以及購買與退還。</li>
-        <li>持有金額固定在右上，退還是長按。</li>
+        <li>退還為全額退回，操作是長按，避免誤觸。</li>
+        <li>強化格全角色共用，換倖存者不必重買。</li>
+        <li>右側是選取格的細節：下一級帶來什麼、費用、退還方式。</li>
       </ul>
-      <h3>要你決定</h3>
-      <ol>
-        <li>三十格會不會太多？建議先上 18～24 格，之後再開。</li>
-        <li>退還是全額，還是扣手續費？</li>
-        <li>強化格全角色共用，還是每位倖存者各一份？</li>
-      </ol>
+      <h3 class="ok">已確認（12-09）</h3>
+      <ul class="done">
+        <li>先上 24 格。</li>
+        <li>退還全額。</li>
+        <li>強化格全角色共用。</li>
+      </ul>
     </aside>
   </div>
 </section>
@@ -610,9 +622,10 @@
       <div class="scene scene-blur"></div>
       <div class="res-wrap">
         <div class="res-head">
-          <div class="pick-mark"></div>
+          <div class="res-rank"><span class="rk">S</span></div>
           <div class="res-ttl">任務結束</div>
-          <div class="res-sub">城堡　疫情 II　<span class="dimtxt">已撤離</span></div>
+          <div class="res-sub">已撤離　<span class="dot"></span>　城堡　疫情 II</div>
+          <div class="res-best">最佳紀錄 <b class="mono">A</b> <span class="arrow">→</span> <b class="mono ok">S</b>　<span class="newrec">新紀錄</span></div>
         </div>
         <div class="res-grid">
           <div class="res-cell"><div class="rc-k"><svg class="gi"><use href="#i-coin"/></svg>本局收入</div><div class="rc-v mono accent">8,640</div></div>
@@ -620,35 +633,48 @@
           <div class="res-cell"><div class="rc-k"><svg class="gi"><use href="#i-clock"/></svg>存活時間</div><div class="rc-v mono">16:28</div></div>
           <div class="res-cell"><div class="rc-k"><svg class="gi"><use href="#i-virus"/></svg>感染等級</div><div class="rc-v mono">52<i>%</i></div></div>
         </div>
-        <div class="res-cards">
-          <div class="rc-ttl">本局陣營與強化</div>
-          <div class="rc-row">
-            <span class="rc-tag" data-f="uss">U.S.S. <b class="mono">4</b></span>
-            <span class="rc-tag" data-f="bsaa">B.S.A.A. <b class="mono">3</b></span>
-            <span class="rc-tag" data-f="rpd">R.P.D. <b class="mono">2</b></span>
-            <span class="rc-chip"><svg class="gi"><use href="#i-badge"/></svg>U.S.S. 徽章 <b class="mono">Lv.5</b></span>
-            <span class="rc-chip"><svg class="gi"><use href="#i-smg"/></svg>戰術護肩 <b class="mono">Lv.4</b></span>
-            <span class="rc-chip"><svg class="gi"><use href="#i-radio"/></svg>警用無線電 <b class="mono">Lv.2</b></span>
+        <div class="res-two">
+          <div class="res-break">
+            <div class="rc-ttl">收入明細</div>
+            <div class="bk"><span>擊殺</span><b class="mono">5,180</b></div>
+            <div class="bk"><span>首領</span><b class="mono">2,400</b></div>
+            <div class="bk"><span>撿取</span><b class="mono">1,060</b></div>
+          </div>
+          <div class="res-cards">
+            <div class="rc-ttl">本局組織與強化</div>
+            <div class="rc-row">
+              <span class="rc-tag" data-f="uss">U.S.S. <b class="mono">4</b></span>
+              <span class="rc-tag" data-f="rpd">R.P.D. <b class="mono">3</b></span>
+              <span class="rc-tag" data-f="bsaa">B.S.A.A. <b class="mono">2</b></span>
+              <span class="rc-chip"><svg class="gi"><use href="#i-badge"/></svg>U.S.S. 徽章</span>
+              <span class="rc-chip"><svg class="gi"><use href="#i-smg"/></svg>戰術護肩</span>
+              <span class="rc-chip"><svg class="gi"><use href="#i-radio"/></svg>警用無線電</span>
+            </div>
           </div>
         </div>
         <div class="res-btn"><span class="btn pri wide">返回基地</span></div>
       </div>
-      <div class="anno" style="left:3%;bottom:4%">樣稿註記：背景是模糊的本局畫面（沿用遊戲自己的結算底圖）。只有一顆按鈕。</div>
+      <div class="anno" style="left:3%;bottom:4%">樣稿註記：背景是模糊的本局畫面。死亡時副標改成「已倒下」，標題與版面不變。</div>
     </div></div>
 
     <aside class="note">
       <h3>設計說明</h3>
       <ul>
-        <li>四項主要數據各佔一格，尺寸一致：收入、擊殺、存活時間、感染等級。</li>
-        <li>下方列出本局三個陣營各拿幾張，以及主要強化的等級，讓玩家知道這一局是什麼樣的組合。</li>
+        <li>左上一枚評價徽章，旁邊直接比對最佳紀錄；破紀錄時加一個「新紀錄」標。</li>
+        <li>死亡與撤離共用同一個標題「任務結束」，用副標寫「已撤離」或「已倒下」區分。</li>
+        <li>四項主要數據各佔一格，尺寸一致；收入另列明細：擊殺、首領、撿取。</li>
+        <li>右側列出本局三個組織各拿幾張與主要強化。</li>
         <li>只有一顆「返回基地」。不放「再來一局」，避免手快跳過結算。</li>
-        <li>背景沿用遊戲自己的結算模糊底圖，不另外畫。</li>
+      </ul>
+      <h3 class="ok">已確認（12-09）</h3>
+      <ul class="done">
+        <li>加評價與最佳紀錄比較。</li>
+        <li>收入列明細。</li>
+        <li>死亡與撤離用副標區分。</li>
       </ul>
       <h3>要你決定</h3>
       <ol>
-        <li>要不要加評價（S／A／B）與最佳紀錄比較？</li>
-        <li>死亡與撤離要不要用不同標題，還是都寫「任務結束」、以副標區分？</li>
-        <li>收入要不要列明細（擊殺、首領、撿取）？</li>
+        <li>評價用 S／A／B／C 四級，還是加到 S+？評分看什麼：存活時間、擊殺，還是收入？</li>
       </ol>
     </aside>
   </div>
@@ -659,6 +685,6 @@
 </footer>
 </main>
 
-<script src="v7b.js?v=1"></script>
+<script src="v7b.js?v=2"></script>
 </body>
 </html>

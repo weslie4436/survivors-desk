@@ -22,7 +22,7 @@
   --page:#05090b;
   --paper:#0a1317;
   --barh:42px;   /* 上方分頁列高度 */
-  /* 陣營色：暫定，等使用者指定 */
+  /* 組織色：暫定，等使用者指定 */
   --f-uss:#7fc24a;
   --f-bsaa:#e2772f;
   --f-terra:#3fd7c0;
@@ -100,11 +100,14 @@ main{scroll-snap-type:y proximity}
   font-size:12px;letter-spacing:.12em;color:var(--prim);
   font-weight:600;margin:0 0 4px;
 }
+.note h3.ok{color:var(--ok)}
 .note h3+ul,.note h3+ol{margin-bottom:10px}
 .note ul,.note ol{padding-left:1.25em}
 .note li{margin-bottom:3px;color:rgba(236,246,246,.84)}
 .note ol li{color:var(--white)}
 .note ol li::marker{color:var(--accent)}
+.note ul.done li{color:rgba(236,246,246,.62)}
+.note ul.done li::marker{color:var(--ok)}
 
 .page-foot{padding:16px 16px 40px;font-size:12px;color:rgba(236,246,246,.45);text-align:center}
 
@@ -245,17 +248,16 @@ main{scroll-snap-type:y proximity}
 .bw-sub{display:flex;align-items:center;gap:.5em;font-size:1.45em;color:rgba(236,246,246,.62);margin-top:.2em}
 .bw-sub .dot{width:.3em;height:.3em;background:rgba(170,214,218,.6);margin:0 .3em}
 
-/* FEVER 條 */
-.fev-bar-wrap{width:40em;max-width:70%}
-.fev-head{display:flex;align-items:baseline;gap:.6em}
-.fev-name{font-size:2.1em;letter-spacing:.3em;color:var(--accent);font-weight:600}
-.fev-t{margin-left:auto;font-size:2em;color:var(--white)}
-.fev-t i{font-size:.6em;font-style:normal;opacity:.7}
-.bar-fever{height:2em;margin-top:.3em}
+/* FEVER 倒數：跟著角色，疊在頭上體力條上方 */
 .bar-fever .fill{background:var(--accent)}
 .bar-fever .fill::after{background:#ffe9b0;opacity:.6}
-.fev-foot{font-size:1.4em;color:rgba(236,246,246,.55);margin-top:.25em;text-align:right}
-.fev-foot .mono{color:var(--accent)}
+.fev-mini{width:13em;margin-bottom:.25em}
+.fev-mini .bar-fever{height:1.5em}
+.fm-head{display:flex;align-items:baseline;gap:.5em;margin-bottom:.2em}
+.fm-name{font-size:1.4em;letter-spacing:.24em;color:var(--accent);font-weight:600}
+.fm-t{margin-left:auto;font-size:1.5em;color:var(--white)}
+.fm-foot{font-size:1.15em;color:rgba(236,246,246,.55);margin-top:.2em;text-align:center}
+.fm-foot .mono{color:var(--accent)}
 
 .fev-glow{
   position:absolute;inset:0;pointer-events:none;
@@ -366,7 +368,13 @@ main{scroll-snap-type:y proximity}
 .drop.big{width:14em;height:14em}
 .drop.big .ring{width:11em;height:11em}
 .drop.big .float{width:7em;height:7em}
+/* 經驗這類「多而小」的掉落物 */
+.drop.small{width:6.4em;height:6.4em}
+.drop.small .ring{width:4.8em;height:4.8em;border-width:.16em}
+.drop.small .float{width:3.2em;height:3.2em}
+.drop.small .dlbl{bottom:-1.2em;font-size:1.15em}
 .drop[data-c=xp]{--c:var(--fill)}
+.drop[data-c=cash]{--c:var(--accent)}
 .drop[data-c=hp]{--c:var(--ok)}
 .drop[data-c=nade]{--c:var(--accent)}
 .drop[data-c=vac]{--c:var(--infect-hi)}
@@ -402,10 +410,35 @@ main{scroll-snap-type:y proximity}
 }
 .keycap.big{min-width:2.6em;height:2.6em;font-size:2.2em;border-width:.08em}
 
+/* 本局三個組織位：主／副／輔助 */
+.org-slots{
+  position:absolute;left:0;right:0;top:21%;
+  display:flex;gap:.8em;justify-content:center;
+}
+.os{
+  width:13em;padding:.3em .6em;display:flex;align-items:center;gap:.5em;
+  background:rgba(8,22,26,.85);border:1px solid rgba(170,214,218,.22);
+  font-size:1.4em;color:rgba(236,246,246,.4);
+}
+.os i{font-style:normal;font-size:.8em;letter-spacing:.1em;color:rgba(236,246,246,.45);border-right:1px solid rgba(170,214,218,.25);padding-right:.5em}
+.os.done{color:var(--fc,var(--white));border-color:rgba(170,214,218,.45);border-left:.25em solid var(--fc,var(--prim))}
+.os.done[data-f=uss]{--fc:var(--f-uss)}
+.os.now{color:var(--white);border-color:var(--prim);background:rgba(58,90,100,.35)}
+
 .fac-row{
   position:absolute;left:4%;right:4%;top:33%;
   display:flex;gap:1.2em;justify-content:center;
 }
+.fac-row.three{top:31%;gap:2em}
+.fac-row.three .fac{max-width:22em;min-height:25em;padding:1.4em 1.1em 1.2em}
+.fac-row.three .ficon{width:6.4em;height:6.4em}
+.fac-row.three .fname{font-size:2.4em}
+.fac-row.three .fdesc{font-size:1.6em}
+.pick-rules{
+  position:absolute;left:0;right:0;bottom:5.4em;text-align:center;
+  font-size:1.4em;color:rgba(236,246,246,.45);letter-spacing:.04em;
+}
+.pick-rules .dot{display:inline-block;width:.3em;height:.3em;background:rgba(170,214,218,.5);vertical-align:middle;margin:0 .2em}
 .fac{
   flex:1 1 0;max-width:17em;position:relative;
   background:rgba(8,22,26,.92);
@@ -460,12 +493,12 @@ main{scroll-snap-type:y proximity}
 .fs-row[data-f=bsaa]{--fc:var(--f-bsaa)}
 .fs-row[data-f=rpd]{--fc:var(--f-rpd)}
 
-.card-row{position:absolute;left:20%;right:4%;top:30%;display:flex;gap:1.4em;justify-content:center}
+.card-row{position:absolute;left:20%;right:4%;top:32%;display:flex;gap:1.4em;justify-content:center}
 .card{
   flex:1 1 0;max-width:21em;position:relative;
   background:rgba(8,22,26,.93);border:1px solid rgba(170,214,218,.35);
-  padding:1.1em .9em .9em;display:flex;flex-direction:column;align-items:center;gap:.4em;
-  min-height:25em;
+  padding:1.1em .9em 1em;display:flex;flex-direction:column;align-items:center;gap:.5em;
+  min-height:22em;
 }
 .card::after{
   content:"";position:absolute;inset:0;pointer-events:none;
@@ -487,10 +520,13 @@ main{scroll-snap-type:y proximity}
 .cname{font-size:2.1em;color:var(--white);font-weight:600;letter-spacing:.04em}
 .clv{font-size:1.5em;color:rgba(236,246,246,.6)}
 .cdesc{font-size:1.45em;color:rgba(236,246,246,.8);text-align:center;line-height:1.45;min-height:2.9em}
-.cnum{display:flex;align-items:baseline;gap:.3em;font-size:1.9em;margin-top:auto}
-.cnum .old{color:rgba(236,246,246,.45)}
-.cnum .new{color:var(--ok)}
-.cnum .dimtxt{font-size:.72em;margin-left:.4em}
+/* 成長徽章：一張卡只寫這一個數字，不並列前後值 */
+.gain{
+  margin-top:auto;font-size:1.6em;padding:.2em .8em;
+  color:var(--ok);background:rgba(8,22,26,.9);
+  border:1px solid rgba(126,220,150,.6);letter-spacing:.04em;
+}
+.gain b{font-family:ui-monospace,monospace;font-weight:600;font-variant-numeric:tabular-nums}
 .cpips{display:flex;gap:.2em;margin-top:.6em}
 .cpips i{width:.9em;height:.9em;background:rgba(8,22,26,.8);border:1px solid rgba(170,214,218,.35)}
 .cpips i.on{background:var(--prim);border-color:var(--prim)}
@@ -518,8 +554,16 @@ main{scroll-snap-type:y proximity}
 .hold-txt span{font-size:1.4em;color:rgba(236,246,246,.55)}
 .hold-foot{
   position:absolute;left:0;right:0;bottom:1.6em;text-align:center;
-  font-size:1.5em;color:rgba(236,246,246,.5);
+  font-size:1.5em;color:rgba(236,246,246,.62);
 }
+/* 場面清空的廣播（撤離提示出現的條件） */
+.clearline{
+  display:flex;align-items:center;gap:.4em;
+  font-size:1.6em;color:var(--ok);
+  background:rgba(8,22,26,.85);border:1px solid rgba(126,220,150,.4);
+  border-left:.25em solid var(--ok);padding:.2em .8em;
+}
+.clearline .dot{display:inline-block;width:.3em;height:.3em;background:rgba(126,220,150,.7)}
 
 /* ---------- 08/09 局外畫面 ---------- */
 .stage.menu{background:#050a0c}
@@ -553,7 +597,21 @@ main{scroll-snap-type:y proximity}
   background:linear-gradient(90deg,rgba(58,90,100,.85),rgba(58,90,100,.1));
 }
 .row.on::before{content:"";position:absolute;left:0;top:15%;bottom:15%;width:.22em;background:var(--white)}
+.row .best{float:right;color:var(--prim);font-size:.9em}
+.row .best.dim{color:rgba(236,246,246,.35)}
 .row-note{margin-top:auto;font-size:1.35em;color:rgba(236,246,246,.45);line-height:1.5}
+/* 服裝縮圖列（併在選角站裡） */
+.cos-ttl{font-size:1.35em;color:rgba(236,246,246,.5);letter-spacing:.1em;margin-top:.3em}
+.cos-row{display:flex;gap:.45em}
+.cos{
+  flex:1;aspect-ratio:1;background:rgba(8,22,26,.85);
+  border:1px solid rgba(170,214,218,.3);
+  display:flex;align-items:center;justify-content:center;color:rgba(236,246,246,.7);
+}
+.cos svg{width:2em;height:2em}
+.cos.on{border-color:var(--prim);background:rgba(58,90,100,.45);color:var(--white)}
+.cos.lock{opacity:.4}
+.df-name{font-size:1.5em;color:var(--white);margin-bottom:.2em}
 .diffs{display:flex;gap:.5em;margin-bottom:.4em}
 .df{
   flex:1;aspect-ratio:1.3;display:flex;align-items:center;justify-content:center;
@@ -638,7 +696,7 @@ main{scroll-snap-type:y proximity}
 
 /* ---------- 10 結算 ---------- */
 .res-wrap{
-  position:absolute;left:13%;right:13%;top:10%;bottom:12%;
+  position:absolute;left:11%;right:11%;top:8%;bottom:9%;
   background:rgba(8,22,26,.92);border:1px solid rgba(170,214,218,.35);
   border-top:.3em solid var(--prim);
   padding:1.6em 2em;display:flex;flex-direction:column;gap:1em;
@@ -647,9 +705,35 @@ main{scroll-snap-type:y proximity}
   content:"";position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(to bottom,rgba(170,214,218,.045) 0 1px,transparent 1px 3px);
 }
-.res-head{text-align:center}
+.res-head{text-align:center;position:relative}
 .res-ttl{font-size:3em;letter-spacing:.24em;color:var(--white);font-weight:600}
 .res-sub{font-size:1.5em;color:rgba(236,246,246,.55);letter-spacing:.08em;margin-top:.15em}
+.res-sub .dot,.res-best .dot{display:inline-block;width:.3em;height:.3em;background:rgba(170,214,218,.5);vertical-align:middle}
+/* 評價徽章與最佳紀錄比較 */
+.res-rank{
+  position:absolute;left:0;top:-.2em;
+  width:5.2em;height:5.2em;display:flex;align-items:center;justify-content:center;
+  background:rgba(8,22,26,.9);border:1px solid var(--accent);
+}
+.res-rank::before,.res-rank::after{
+  content:"";position:absolute;width:1.2em;height:1.2em;border:.14em solid var(--accent);
+}
+.res-rank::before{left:-.3em;top:-.3em;border-right:0;border-bottom:0}
+.res-rank::after{right:-.3em;bottom:-.3em;border-left:0;border-top:0}
+.res-rank .rk{font-family:ui-monospace,monospace;font-size:3.2em;color:var(--accent);line-height:1}
+.res-best{font-size:1.4em;color:rgba(236,246,246,.55);margin-top:.3em}
+.res-best b{font-weight:600}
+.res-best .newrec{
+  color:var(--ink);background:var(--ok);padding:0 .4em;margin-left:.3em;font-weight:600;
+}
+.res-two{flex:1;min-height:0;display:flex;gap:1.4em}
+.res-break{flex:0 0 32%}
+.bk{
+  display:flex;justify-content:space-between;font-size:1.45em;
+  color:rgba(236,246,246,.65);padding:.1em 0;
+  border-bottom:1px solid rgba(170,214,218,.12);
+}
+.bk b{color:var(--white);font-weight:500}
 .res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1em}
 .res-cell{
   background:rgba(18,42,48,.6);border:1px solid rgba(170,214,218,.25);
