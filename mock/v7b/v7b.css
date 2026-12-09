@@ -108,6 +108,14 @@ main{scroll-snap-type:y proximity}
 .note ol li::marker{color:var(--accent)}
 .note ul.done li{color:rgba(236,246,246,.62)}
 .note ul.done li::marker{color:var(--ok)}
+/* 第三種狀態：還不能確認，等正式圖 */
+.note h3.wait{color:var(--accent)}
+.note ul.wait li{color:rgba(236,246,246,.84)}
+.note ul.wait li::marker{color:var(--accent)}
+.note .waitnote{
+  margin:0 0 10px;font-size:12px;line-height:1.6;
+  color:rgba(238,176,48,.9);border-left:2px solid rgba(238,176,48,.6);padding-left:8px;
+}
 
 .page-foot{padding:16px 16px 40px;font-size:12px;color:rgba(236,246,246,.45);text-align:center}
 
@@ -247,6 +255,65 @@ main{scroll-snap-type:y proximity}
 .bw-line .bw-t{margin-left:auto;font-size:1.15em;color:var(--white)}
 .bw-sub{display:flex;align-items:center;gap:.5em;font-size:1.45em;color:rgba(236,246,246,.62);margin-top:.2em}
 .bw-sub .dot{width:.3em;height:.3em;background:rgba(170,214,218,.6);margin:0 .3em}
+/* 小首領＝注意：單拍、細線、底色不加深 */
+.bosswarn.minor{
+  border:1px solid rgba(238,176,48,.4);
+  border-top:1px solid rgba(238,176,48,.7);
+  background:rgba(8,22,26,.78);
+  animation:bwminor 1.6s steps(2,end) infinite;
+}
+@keyframes bwminor{0%,49%{border-top-color:rgba(238,176,48,.75)}
+  50%,100%{border-top-color:rgba(238,176,48,.28)}}
+.bosswarn.minor .bw-line{font-size:1.75em;color:rgba(238,176,48,.9)}
+.bosswarn.minor .bw-line .gi{width:1em;height:1em}
+/* 大首領＝事件：雙拍重擊、底色加深 */
+.bosswarn.major{
+  border-top:.4em solid var(--accent);
+  background:linear-gradient(180deg,rgba(60,32,8,.92),rgba(8,22,26,.94));
+  animation:bwmajor 1s steps(2,end) infinite;
+}
+@keyframes bwmajor{0%,49%{border-top-color:var(--accent);box-shadow:inset 0 0 0 99em rgba(238,176,48,.09)}
+  50%,100%{border-top-color:rgba(238,176,48,.3);box-shadow:none}}
+.bosswarn.major .bw-line{font-weight:600}
+.bosswarn.major .bw-line .gi{width:1.25em;height:1.25em;stroke-width:2.4}
+.bw-kind{
+  display:inline-block;margin-bottom:.3em;
+  font-size:1.25em;letter-spacing:.2em;color:rgba(238,176,48,.8);
+  border:1px solid rgba(238,176,48,.45);padding:0 .5em;
+}
+.demo-tag{
+  font-size:1.35em;letter-spacing:.08em;color:rgba(170,214,218,.7);
+  border-bottom:1px dashed rgba(170,214,218,.4);padding-bottom:.15em;
+}
+
+/* 倒數歸零後：感染條讓位示範 */
+.after-demo{
+  position:absolute;left:3%;top:54%;width:44em;max-width:47%;
+  background:rgba(8,22,26,.9);border:1px dashed rgba(170,214,218,.45);
+  padding:1em 1.1em 1.1em;
+}
+.ad-ttl{font-size:1.5em;letter-spacing:.14em;color:var(--prim);margin-bottom:.7em}
+.ad-row{display:flex;align-items:flex-end;gap:1.2em}
+.infect-mini{width:9em;flex:0 0 auto;opacity:.6}
+.im-head{display:flex;align-items:center;gap:.4em;margin-bottom:.3em}
+.im-head .lbl{font-size:1.25em;letter-spacing:.12em;color:rgba(236,246,246,.7)}
+.tagpause{
+  font-size:1.05em;letter-spacing:.08em;color:rgba(236,246,246,.65);
+  border:1px solid rgba(170,214,218,.4);padding:0 .3em;
+}
+.bar-infect.paused{height:1.4em}
+.bar-infect.paused .fill{background:rgba(236,246,246,.3)}
+.bar-infect.paused .fill::after{display:none}
+.boss-main{flex:1 1 auto}
+.bm-head{display:flex;align-items:center;gap:.5em;margin-bottom:.3em;color:var(--warn)}
+.bm-head .gi{width:1.5em;height:1.5em}
+.bm-name{font-size:1.55em;letter-spacing:.1em;color:var(--white)}
+.bm-hp{margin-left:auto;font-size:1.5em;color:var(--white)}
+.bm-hp i{font-size:.65em;font-style:normal;opacity:.7}
+.bar-boss{height:2.4em}
+.bar-boss .fill{background:#8e2a22}
+.bar-boss .fill::after{background:var(--warn);opacity:.55}
+.ad-foot{font-size:1.2em;color:rgba(236,246,246,.6);line-height:1.5;margin-top:.7em}
 
 /* FEVER 倒數：跟著角色，疊在頭上體力條上方 */
 .bar-fever .fill{background:var(--accent)}
@@ -338,6 +405,7 @@ main{scroll-snap-type:y proximity}
   background:rgba(5,9,11,.78);padding:.3em .55em;
 }
 .anno.dim{color:rgba(236,246,246,.6);border-color:rgba(170,214,218,.35)}
+.anno.wait{border-style:solid;border-color:rgba(238,176,48,.75)}
 
 /* ---------- 02 掉落物 ---------- */
 .drop{position:absolute;transform:translate(-50%,-50%);width:11em;height:11em}
@@ -424,6 +492,10 @@ main{scroll-snap-type:y proximity}
 .os.done{color:var(--fc,var(--white));border-color:rgba(170,214,218,.45);border-left:.25em solid var(--fc,var(--prim))}
 .os.done[data-f=uss]{--fc:var(--f-uss)}
 .os.now{color:var(--white);border-color:var(--prim);background:rgba(58,90,100,.35)}
+.os-note{
+  position:absolute;left:0;right:0;top:26.4%;text-align:center;
+  font-size:1.3em;letter-spacing:.06em;color:rgba(236,246,246,.55);
+}
 
 .fac-row{
   position:absolute;left:4%;right:4%;top:33%;
@@ -515,7 +587,12 @@ main{scroll-snap-type:y proximity}
   position:absolute;right:.5em;top:.6em;font-size:1.3em;
   background:var(--ok);color:var(--ink);padding:0 .45em;font-weight:600;
 }
-.cicon{width:5em;height:5em;color:var(--white);margin-top:.5em}
+/* 卡面左上的組織名稱：小字、組織色 */
+.corg{
+  position:absolute;left:1.6em;top:.55em;font-size:1.25em;
+  letter-spacing:.1em;color:var(--cc);opacity:.95;
+}
+.cicon{width:5em;height:5em;color:var(--white);margin-top:1.4em}
 .cicon svg{width:100%;height:100%}
 .cname{font-size:2.1em;color:var(--white);font-weight:600;letter-spacing:.04em}
 .clv{font-size:1.5em;color:rgba(236,246,246,.6)}
@@ -532,6 +609,16 @@ main{scroll-snap-type:y proximity}
 .cpips i.on{background:var(--prim);border-color:var(--prim)}
 .cpips i.nxt{border-color:var(--accent);background:rgba(238,176,48,.18)}
 .card.sel{background:rgba(58,90,100,.3);border-color:rgba(170,214,218,.8)}
+/* 跳過本次升級：樸素一格，不做成第四張卡 */
+.skip-card{
+  flex:0 0 auto;width:13em;align-self:stretch;
+  background:rgba(8,22,26,.8);border:1px dashed rgba(170,214,218,.4);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;
+  color:rgba(236,246,246,.72);text-align:center;padding:.8em .6em;
+}
+.skip-card .gi{width:3.2em;height:3.2em;color:var(--ok);opacity:.75}
+.sk-ttl{font-size:1.45em;letter-spacing:.04em;color:var(--white);line-height:1.4}
+.sk-sub{font-size:1.3em;color:rgba(236,246,246,.6)}
 
 /* ---------- 07 長按撤離 ---------- */
 .hold{

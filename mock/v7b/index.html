@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#05090b">
 <title>倖存者們 v7 介面樣稿 B</title>
-<link rel="stylesheet" href="v7b.css?v=2">
+<link rel="stylesheet" href="v7b.css?v=3">
 </head>
 <body>
 
@@ -39,7 +39,7 @@
 </defs></svg>
 
 <header class="page-top">
-  <div class="brand">倖存者們 <b>v7</b> 介面樣稿 <span class="tag">B 版・第 2 修・12-09</span></div>
+  <div class="brand">倖存者們 <b>v7</b> 介面樣稿 <span class="tag">B 版・第 3 修・12-09</span></div>
   <div class="hint">十個畫面，一屏一張。橫放手機看最清楚；每張畫面下方是設計說明、已確認的事，以及還要你決定的事。</div>
 </header>
 
@@ -219,6 +219,7 @@
       </div>
 
       <div class="anno" style="left:3%;bottom:6%">樣稿註記：撿到道具即發動。倒數條跟著角色走，和體力條同一區。</div>
+      <div class="anno wait" style="left:3%;bottom:14%;max-width:30em">此張等正式美術素材放進草稿後再請你看，不需要進遊戲驗。</div>
     </div></div>
 
     <aside class="note">
@@ -234,11 +235,12 @@
       <ul class="done">
         <li>倒數不放感染條正下方，改放角色附近。</li>
       </ul>
-      <h3>要你決定</h3>
-      <ol>
-        <li>光暈強度夠不夠？要不要隨剩餘時間變淡，當成第二個提示？</li>
-        <li>延長效率寫百分比，還是只用條的顏色由黃轉淡表示？</li>
-      </ol>
+      <h3 class="wait">等正式圖再確認</h3>
+      <ul class="wait">
+        <li>光暈強度，以及要不要隨剩餘時間變淡。</li>
+        <li>延長效率寫百分比，還是只用條的顏色由黃轉淡。</li>
+      </ul>
+      <p class="waitnote">這兩項在色塊草稿上看不出來。正式美術素材放進草稿後再請你看，不需要進遊戲驗。</p>
     </aside>
   </div>
 </section>
@@ -260,6 +262,7 @@
         <div class="os now"><i>副</i><span>選擇中</span></div>
         <div class="os"><i>輔助</i><span>未選</span></div>
       </div>
+      <div class="os-note">主／副／輔助沒有機制差別，只是投入多寡自然形成的稱呼</div>
 
       <div class="fac-row three">
         <div class="fac" data-f="bsaa">
@@ -296,7 +299,8 @@
       <ul>
         <li>照巨人殺手：開局不帶組織，升級觸發組織選擇時，五個組織隨機出三個，三選一。</li>
         <li>已選過的組織不再進抽選；選滿三個為止，之後升級直接進選卡。</li>
-        <li>上方三格是本局的組織位：主職業、副職業、輔助職業。玩家用這三系過完這一局。</li>
+        <li>上方三格是本局的組織位。主／副／輔助沒有機制差別，是投入多寡自然形成的稱呼——投入最少的那個就是輔助。</li>
+        <li>進階技能要重點投入才拿得到，所以重壓一系有關鍵報酬；三系平均投入也能成流派，靠卡的設計保證，不用機制偏壓。</li>
         <li>不給組織重抽。打不順就下一局換搭配，不是在同一局裡跨組織試。</li>
         <li>卡身維持暗底，組織色只用在上緣色帶、角落色塊與名稱。</li>
       </ul>
@@ -304,12 +308,9 @@
       <ul class="done">
         <li>五取三、三選一；已選過的不再出現；選滿三個。</li>
         <li>不提供組織重抽。</li>
+        <li>五色定案：U.S.S. 生化綠、B.S.A.A. 橙、TerraSave 青綠、R.P.D. 藍、F.B.I. 灰白。</li>
+        <li>主／副／輔助只是稱呼，沒有機制差別；字樣保留。</li>
       </ul>
-      <h3>要你決定</h3>
-      <ol>
-        <li>組織色是我暫定的。心智圖上已有顏色，請指定這五色。</li>
-        <li>主、副、輔助只是取得先後的名稱，還是真的有差別（例如主職業的卡出現率較高）？</li>
-      </ol>
     </aside>
   </div>
 </section>
@@ -322,7 +323,8 @@
       <div class="scene scene-dark"></div>
       <div class="pick-head">
         <div class="pick-mark"></div>
-        <div class="pick-ttl">U.S.S. <span class="thin">／ 選擇強化</span></div>
+        <div class="pick-ttl">選擇強化</div>
+        <div class="pick-sub">本局三個組織各出一張</div>
       </div>
 
       <div class="fac-side">
@@ -333,31 +335,39 @@
       </div>
 
       <div class="card-row">
-        <div class="card">
-          <div class="cband" data-f="uss"></div><div class="cswatch" data-f="uss"></div>
+        <div class="card" data-f="uss">
+          <div class="cband"></div><div class="cswatch"></div>
+          <div class="corg">U.S.S.</div>
           <div class="cicon"><svg class="gi"><use href="#i-badge"/></svg></div>
           <div class="cname">U.S.S. 徽章</div>
           <div class="cdesc">槍械傷害提高。</div>
           <div class="gain">傷害 <b>+6%</b></div>
           <div class="cpips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="nxt"></i><i></i><i></i><i></i><i></i></div>
         </div>
-        <div class="card">
-          <div class="cband" data-f="uss"></div><div class="cswatch" data-f="uss"></div>
-          <div class="cicon"><svg class="gi"><use href="#i-smg"/></svg></div>
-          <div class="cname">戰術護肩</div>
-          <div class="cdesc">衝鋒槍傷害提高。</div>
-          <div class="gain">衝鋒槍 <b>+7%</b></div>
-          <div class="cpips"><i class="on"></i><i class="on"></i><i class="nxt"></i><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
-        <div class="card sel">
-          <div class="cband" data-f="uss"></div><div class="cswatch" data-f="uss"></div>
+        <div class="card" data-f="rpd">
+          <div class="cband"></div><div class="cswatch"></div>
+          <div class="corg">R.P.D.</div>
           <div class="cnew">新</div>
-          <div class="cicon"><svg class="gi"><use href="#i-virus"/></svg></div>
-          <div class="cname">鎮壓火力</div>
-          <div class="cdesc">持續開火會逐層提高傷害，停火清空。</div>
-          <div class="gain">每層 <b>+4%</b></div>
+          <div class="cicon"><svg class="gi"><use href="#i-radio"/></svg></div>
+          <div class="cname">警用無線電</div>
+          <div class="cdesc">FEVER 道具更常出現。</div>
+          <div class="gain">掉落率 <b>+8%</b></div>
           <div class="cpips"><i class="nxt"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="card sel" data-f="bsaa">
+          <div class="cband"></div><div class="cswatch"></div>
+          <div class="corg">B.S.A.A.</div>
+          <div class="cicon"><svg class="gi"><use href="#i-magnum"/></svg></div>
+          <div class="cname">重型護腕</div>
+          <div class="cdesc">麥格農傷害提高。</div>
+          <div class="gain">麥格農 <b>+9%</b></div>
+          <div class="cpips"><i class="on"></i><i class="nxt"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="ccorner"></div>
+        </div>
+        <div class="skip-card">
+          <svg class="gi"><use href="#i-herb"/></svg>
+          <div class="sk-ttl">跳過本次升級</div>
+          <div class="sk-sub">回復體力 25%</div>
         </div>
       </div>
 
@@ -367,21 +377,20 @@
     <aside class="note">
       <h3>設計說明</h3>
       <ul>
+        <li><b>三張固定來自本局三個組織各一張</b>；還沒選滿三個組織時，有幾系就出幾系。三系永遠同時在桌上，選組織決定的是桌面會出現什麼，不會白選。</li>
+        <li>允許六格全壓同一系，這就是重壓流派，對應「進階技能要重點投入才拿得到」。不設格數上限、不用數值懲罰去擋。</li>
+        <li>六格滿了之後，三選一改從已持有的卡抽升級，仍照各組織一張的原則能出就出。</li>
         <li>拿掉「Lv.3 → Lv.4」與「21 → 31」。玩家不必在選卡時心算。</li>
         <li>成長只用兩樣東西講：底部的等級點（已得的實心、這次會亮起的描琥珀邊），以及一枚徽章寫這一級帶來什麼。</li>
-        <li>說明一句為限，照戰錘倖存者的卡面密度，不堆數值。</li>
-        <li>沒拿過的卡在右上角標「新」。</li>
-        <li>左側常駐顯示本局三個組織各拿了幾張。</li>
+        <li>卡面左上寫組織名稱，說明一句為限；沒拿過的卡在右上角標「新」。</li>
+        <li>最右邊是「跳過本次升級」，樸素一格，不做成第四張卡。</li>
       </ul>
       <h3 class="ok">已確認（12-09）</h3>
       <ul class="done">
         <li>不要前後值並列，成長用視覺表示。</li>
+        <li>保留「跳過本次升級，改為回復體力」。</li>
+        <li>卡面寫組織名稱。</li>
       </ul>
-      <h3>要你決定</h3>
-      <ol>
-        <li>要不要保留「跳過本次升級，改為回復體力」這種替代選項？</li>
-        <li>卡面要不要寫組織名稱（現在只用上緣色帶與角落色塊表示）？</li>
-      </ol>
     </aside>
   </div>
 </section>
@@ -398,46 +407,60 @@
           <div class="infect-head"><span class="lbl">感染</span><span class="val">74<i>%</i></span></div>
           <div class="bar bar-infect brk"><div class="track"><div class="fill" style="width:74%"></div></div></div>
         </div>
-        <div class="bosswarn">
-          <div class="bw-line"><svg class="gi"><use href="#i-skull"/></svg><span class="bw-txt">強力宿主接近</span><span class="mono bw-t">00:08</span></div>
-          <div class="bw-sub"><svg class="gi sm"><use href="#i-music"/></svg>樂曲切換　<span class="dot"></span>首領存活期間停止生成小怪</div>
+        <div class="demo-tag">示範：兩種氣氛並排，實際一次只出現一條</div>
+        <div class="bosswarn minor">
+          <div class="bw-kind">小首領</div>
+          <div class="bw-line"><svg class="gi"><use href="#i-skull"/></svg><span class="bw-txt">宿主接近</span><span class="mono bw-t">00:20</span></div>
+          <div class="bw-sub">單拍閃爍　<span class="dot"></span>細線邊框　<span class="dot"></span>不切樂曲</div>
+        </div>
+        <div class="bosswarn major">
+          <div class="bw-kind">大首領</div>
+          <div class="bw-line"><svg class="gi"><use href="#i-skull"/></svg><span class="bw-txt">強力宿主接近</span><span class="mono bw-t">00:20</span></div>
+          <div class="bw-sub"><svg class="gi sm"><use href="#i-music"/></svg>樂曲切換　<span class="dot"></span>雙拍重擊、底色加深　<span class="dot"></span>停止生成小怪</div>
         </div>
       </div>
 
-      <div class="foe boss" style="left:50%;top:38%"><div class="foe-body huge"></div></div>
-      <div class="foe" style="left:25%;top:50%"><div class="foe-bar"><i style="width:80%"></i></div><div class="foe-body"></div></div>
+      <div class="foe boss" style="left:80%;top:72%"><div class="foe-body huge"></div></div>
+      <div class="foe" style="left:93%;top:50%"><div class="foe-bar"><i style="width:80%"></i></div><div class="foe-body"></div></div>
 
-      <div class="hero">
+      <div class="after-demo">
+        <div class="ad-ttl">倒數歸零後：感染條讓位</div>
+        <div class="ad-row">
+          <div class="infect-mini">
+            <div class="im-head"><span class="lbl">感染</span><span class="tagpause">暫停</span></div>
+            <div class="bar bar-infect paused"><div class="track"><div class="fill" style="width:74%"></div></div></div>
+          </div>
+          <div class="boss-main">
+            <div class="bm-head"><svg class="gi"><use href="#i-skull"/></svg><span class="bm-name">鐵鎚村民</span><span class="mono bm-hp">100<i>%</i></span></div>
+            <div class="bar bar-boss"><div class="track"><div class="fill" style="width:100%"></div></div></div>
+          </div>
+        </div>
+        <div class="ad-foot">感染條縮到側邊、填充轉灰並掛上「暫停」；首領血條用原來的主位，進場時橫向展開一次</div>
+      </div>
+
+      <div class="hero" style="left:60%;top:74%">
         <div class="hp brk"><div class="track"><div class="fill" style="width:64%"></div></div></div>
         <div class="hero-body"></div>
       </div>
 
-      <div class="hud-player plate mini">
-        <div class="pl-row">
-          <div class="pl-lv">
-            <div class="lv-line"><span class="k">LV</span><span class="mono n">11</span><span class="money"><svg class="gi"><use href="#i-coin"/></svg><span class="mono">7,140</span></span></div>
-            <div class="bar bar-xp"><div class="track"><div class="fill" style="width:72%"></div></div></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="anno" style="left:3%;bottom:6%">樣稿註記：兩拍一次的閃爍，不開畫面、不暫停遊戲。倒數歸零後這條橫幅換成首領血條。</div>
+      <div class="anno" style="right:3%;bottom:6%;max-width:24em">樣稿註記：警告不開畫面、不暫停遊戲。</div>
     </div></div>
 
     <aside class="note">
       <h3>設計說明</h3>
       <ul>
-        <li>警告橫幅接在感染條正下方、與條同寬，不蓋住視野中央。</li>
-        <li>閃爍用兩拍一次的節拍，顏色是規範裡唯一的強調色琥珀；不用放射光。</li>
-        <li>同一行附上樂曲切換圖示，以及「首領存活期間停止生成小怪」的說明。</li>
-        <li>倒數歸零後，這條橫幅原地換成首領血條（暗紅填充），位置不跳動。</li>
+        <li>警告橫幅接在感染條正下方、與條同寬，不蓋住視野中央。倒數從 <b>20 秒</b>起。</li>
+        <li><b>小首領</b>：單拍閃爍、細線邊框、不切樂曲，當成「注意」。</li>
+        <li><b>大首領</b>：雙拍重擊、底色加深、骷髏圖示加粗，同時切換樂曲並停止生成小怪，當成「事件」。兩者都只用規範裡的強調色琥珀，不另外加色。</li>
+        <li>倒數歸零後感染條<b>暫停上升並讓位</b>：縮到側邊、填充轉灰、掛上「暫停」標籤；首領血條接手原來的主位，進場時橫向展開一次。首領倒下後再反向演出一次還原。</li>
+        <li>舞台上的兩條橫幅只是並排示意，實際一次只會出現一條。</li>
       </ul>
-      <h3>要你決定</h3>
-      <ol>
-        <li>倒數要從幾秒開始？現在是十秒。</li>
-        <li>小首領與大首領的警告要不要分色，還是都用琥珀、只改文字？</li>
-        <li>首領出現後，感染條與首領血條上下並排，還是感染條暫時讓位？</li>
-      </ol>
+      <h3 class="ok">已確認（12-09）</h3>
+      <ul class="done">
+        <li>倒數從 20 秒起。</li>
+        <li>小首領與大首領分氣氛，不只是換字。</li>
+        <li>首領出現後感染條暫停上升並讓位給首領血條，要有 UI 演出。</li>
+      </ul>
     </aside>
   </div>
 </section>
@@ -685,6 +708,6 @@
 </footer>
 </main>
 
-<script src="v7b.js?v=2"></script>
+<script src="v7b.js?v=3"></script>
 </body>
 </html>
